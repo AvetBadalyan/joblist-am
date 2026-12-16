@@ -39,7 +39,7 @@ export const StatsContainer = styled.div`
     /* Centre the third item when it sits alone on the second row */
     > *:last-child:nth-child(odd) {
       grid-column: 1 / -1;
-      max-width: 280px;
+      max-width: 28rem;
       margin-inline: auto;
     }
   }
@@ -68,9 +68,9 @@ export const StatItem = styled.article`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 60px;
-    height: 60px;
-    border-radius: var(--radius-xl);
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius-lg);
     background: var(--gradient-accent);
     margin-bottom: var(--space-4);
     flex-shrink: 0;
@@ -109,8 +109,8 @@ export const StatItem = styled.article`
     padding: var(--space-6) var(--space-4);
 
     .stat-icon {
-      width: 48px;
-      height: 48px;
+      width: 4.8rem;
+      height: 4.8rem;
 
       svg {
         font-size: var(--fs-xl);

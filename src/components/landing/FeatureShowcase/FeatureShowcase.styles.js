@@ -32,7 +32,7 @@ export const FeatureWrapper = styled.section`
     font-family: var(--font-heading);
     font-size: var(--fs-3xl);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: var(--lh-tight);
     letter-spacing: var(--letterSpacing);
     /* Gradient text */
     background: var(--gradient-accent);
@@ -43,7 +43,7 @@ export const FeatureWrapper = styled.section`
   }
 
   .section-subtitle {
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     color: var(--grey-500);
     max-width: 52ch;
     margin: 0 auto;
@@ -74,7 +74,7 @@ export const FeatureWrapper = styled.section`
       position: absolute;
       left: 0;
       bottom: -2px;
-      width: 3rem;
+      width: 4.8rem;
       height: 2px;
       background: var(--gradient-accent);
     }
@@ -130,9 +130,9 @@ export const FeatureCardWrapper = styled.article`
 
   /* ── Icon container ── */
   .icon-wrapper {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-xl);
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: var(--radius-lg);
     background: var(--gradient-accent);
     display: grid;
     place-items: center;
@@ -148,17 +148,17 @@ export const FeatureCardWrapper = styled.article`
   /* ── Text ── */
   .card-title {
     font-family: var(--font-heading);
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     font-weight: 700;
     color: var(--grey-900);
     margin: 0;
-    line-height: 1.3;
+    line-height: var(--lh-snug);
   }
 
   .card-description {
     font-size: var(--fs-sm);
     color: var(--grey-500);
-    line-height: 1.6;
+    line-height: var(--lh-body);
     margin: 0;
   }
 

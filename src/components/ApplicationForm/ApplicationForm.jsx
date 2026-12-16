@@ -47,7 +47,7 @@ const ApplicationForm = ({ onSubmit, onCancel, isLoading }) => {
   return (
     <Wrapper>
       <h4>Apply for this position</h4>
-      <form className="form" onSubmit={handleSubmit}>
+      <form className="form" onSubmit={handleSubmit} noValidate>
         <FormRowTextArea
           name="cover_letter"
           labelText="Cover Letter *"

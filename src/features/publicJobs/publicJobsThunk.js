@@ -104,7 +104,7 @@ export const getAllPublicJobsThunk = async (_, thunkAPI) => {
     // AbortError is expected when a fetch is cancelled (component unmount or
     // React StrictMode double-invoke). The reducer already ignores aborted
     // requests via action.meta.aborted; here we just skip the noisy console log.
-    if (error?.name === "AbortError") {
+    if (thunkAPI.signal.aborted || error?.name === "AbortError") {
       return thunkAPI.rejectWithValue(null);
     }
     console.error("Error fetching public jobs:", error?.message || error);

@@ -92,8 +92,8 @@ const EmployerProfile = () => {
 
   return (
     <Wrapper>
-      <form className="form" onSubmit={handleSubmit}>
-        <h3>Company Profile</h3>
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        <h1>Company Profile</h1>
         <div className="form-center">
           {/* Name field - required */}
           <div>

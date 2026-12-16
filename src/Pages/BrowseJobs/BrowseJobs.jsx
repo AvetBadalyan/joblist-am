@@ -136,7 +136,7 @@ const BrowseJobs = () => {
         <div className="dashboard-page">
           <SearchWrapper>
             <form className="form" onSubmit={(event) => event.preventDefault()}>
-              <h5>Search Jobs</h5>
+              <h1>Search Jobs</h1>
               <div className="form-center">
                 <div className="form-row">
                   <label htmlFor="search" className="form-label">
@@ -185,9 +185,13 @@ const BrowseJobs = () => {
           </SearchWrapper>
 
           <Wrapper>
-            <h5 aria-live="polite" aria-busy={isLoading}>
+            <h2
+              className="results-count"
+              aria-live="polite"
+              aria-busy={isLoading}
+            >
               {totalJobs} job{totalJobs !== 1 ? "s" : ""} found
-            </h5>
+            </h2>
 
             {isLoading && (
               <div className="jobs">

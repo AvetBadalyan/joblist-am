@@ -1,7 +1,10 @@
 import styled from "styled-components";
 
 const Wrapper = styled.section`
-  h5 {
+  .page-title {
+    font-size: var(--fs-3xl);
+  }
+  .results-count {
     font-weight: 700;
     font-size: var(--fs-lg);
     color: var(--grey-900);

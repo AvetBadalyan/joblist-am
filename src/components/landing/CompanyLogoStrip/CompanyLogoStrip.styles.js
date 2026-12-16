@@ -18,7 +18,7 @@ export const LogoStripWrapper = styled.section`
     color: var(--grey-600);
     /* Reset h2 margins so the element-type change doesn't shift layout */
     margin: 0;
-    line-height: 1.4;
+    line-height: var(--lh-snug);
   }
 
   /* Fade out the left and right edges for a polished infinite-scroll effect */
@@ -32,7 +32,7 @@ export const LogoStripWrapper = styled.section`
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 80px;
+      width: 8rem;
       z-index: 2;
       pointer-events: none;
     }
@@ -71,8 +71,8 @@ export const LogoItem = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 150px;
-  height: 60px;
+  min-width: 15rem;
+  height: 6rem;
   margin: 0 var(--space-4);
   padding: 0 var(--space-6);
   border: 1.5px solid var(--grey-200);
@@ -104,7 +104,7 @@ export const LogoItem = styled.div`
   }
 
   @media (max-width: 767px) {
-    min-width: 120px;
-    height: 50px;
+    min-width: 12rem;
+    height: 5rem;
   }
 `;

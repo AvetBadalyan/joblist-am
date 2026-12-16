@@ -39,10 +39,10 @@ function ForgotPassword() {
   };
 
   return (
-    <Wrapper className="full-page">
-      <form className="form" onSubmit={handleSubmit}>
+    <Wrapper as="main" className="full-page">
+      <form className="form" onSubmit={handleSubmit} noValidate>
         <Logo />
-        <h3>Reset your password</h3>
+        <h1>Reset your password</h1>
 
         {sent ? (
           <>

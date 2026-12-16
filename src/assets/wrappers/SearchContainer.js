@@ -25,7 +25,7 @@ const Wrapper = styled.section`
   .form-input,
   .form-select,
   .btn-block {
-    height: 44px;
+    height: 4.4rem;
   }
 
   .form-row {
@@ -38,7 +38,7 @@ const Wrapper = styled.section`
     gap: var(--space-4);
   }
 
-  h5 {
+  h1 {
     font-weight: 700;
     font-size: var(--fs-lg);
     margin-bottom: var(--space-4);

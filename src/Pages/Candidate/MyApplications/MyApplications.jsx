@@ -105,7 +105,7 @@ const MyApplications = () => {
   return (
     <Wrapper>
       <div className="page-header">
-        <h2 className="page-title">My Applications</h2>
+        <h1 className="page-title">My Applications</h1>
         <p className="applications-count">
           {totalApplications} application{totalApplications !== 1 ? "s" : ""}{" "}
           submitted
@@ -117,14 +117,14 @@ const MyApplications = () => {
           <article key={application.id} className="application-card">
             <div className="card-header">
               <div className="job-info">
-                <h4 className="job-title">
+                <h2 className="job-title">
                   <Link
                     to={`/jobs/${application.job_id}`}
                     className="job-title-link"
                   >
                     {application.job_title || "Job Title"}
                   </Link>
-                </h4>
+                </h2>
                 <p className="company-name">
                   {application.company_name || "Company"}
                 </p>

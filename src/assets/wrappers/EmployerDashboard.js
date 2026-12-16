@@ -35,7 +35,7 @@ const Wrapper = styled.section`
     background: var(--gradient-accent);
     color: var(--white);
     padding: var(--space-3) var(--space-6);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     text-decoration: none;
     font-weight: 600;
     transition: var(--transition);
@@ -107,7 +107,7 @@ const Wrapper = styled.section`
   .job-status {
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
@@ -168,7 +168,7 @@ const Wrapper = styled.section`
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-height: 44px;
+    min-height: 4.4rem;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-lg);
     font-size: var(--fs-sm);

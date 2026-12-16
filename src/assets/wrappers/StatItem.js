@@ -7,7 +7,7 @@ const Wrapper = styled.article`
   transition: var(--transition);
   box-shadow: var(--shadow-card);
   border: 1px solid var(--grey-100);
-  border-bottom: 5px solid ${(props) => props.$color};
+  border-bottom: var(--border-accent-w) solid ${(props) => props.$color};
 
   &:hover {
     transform: translateY(-4px);
@@ -42,10 +42,10 @@ const Wrapper = styled.article`
   }
 
   .icon {
-    width: 56px;
-    height: 56px;
+    width: 5.6rem;
+    height: 5.6rem;
     background: ${(props) => props.$bcg};
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -65,8 +65,8 @@ const Wrapper = styled.article`
     }
 
     .icon {
-      width: 70px;
-      height: 60px;
+      width: 7rem;
+      height: 6rem;
 
       svg {
         font-size: var(--fs-3xl);
@@ -82,8 +82,8 @@ const Wrapper = styled.article`
     }
 
     .icon {
-      width: 44px;
-      height: 44px;
+      width: 4.4rem;
+      height: 4.4rem;
 
       svg {
         font-size: var(--fs-xl);

@@ -3,6 +3,7 @@ import styled from "styled-components";
 export const HeroWrapper = styled.section`
   position: relative;
   min-height: 90vh;
+  min-height: 90dvh;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -23,12 +24,12 @@ export const HeroWrapper = styled.section`
   }
 
   .hero-content {
-    max-width: 720px;
+    max-width: 72rem;
   }
 
   /* ── Headline ── */
   .hero-headline {
-    font-size: clamp(2.5rem, 5.5vw, var(--fs-4xl));
+    font-size: clamp(4rem, 5.5vw, var(--fs-4xl));
     font-family: var(--font-heading);
     font-weight: 800;
     line-height: 1.1;
@@ -49,9 +50,9 @@ export const HeroWrapper = styled.section`
 
   /* ── Gradient tagline ── */
   .hero-tagline {
-    font-size: clamp(var(--fs-md), 2.5vw, var(--fs-xl));
+    font-size: clamp(var(--fs-lg), 2.5vw, var(--fs-xl));
     font-weight: 500;
-    line-height: 1.6;
+    line-height: var(--lh-body);
     color: var(--grey-600);
     margin-bottom: var(--space-12);
     max-width: 56ch;
@@ -81,13 +82,13 @@ export const HeroWrapper = styled.section`
     justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-8);
-    min-height: 44px;
-    min-width: 44px;
-    border-radius: var(--radius-xl);
+    min-height: 4.4rem;
+    min-width: 4.4rem;
+    border-radius: var(--radius-lg);
     font-size: var(--fs-base);
     font-weight: 600;
     font-family: var(--font-body);
-    line-height: 1.25;
+    line-height: var(--lh-tight);
     cursor: pointer;
     text-decoration: none;
     border: 2px solid transparent;
@@ -144,10 +145,10 @@ export const HeroWrapper = styled.section`
   /* ── Decorative blob ── */
   .hero-blob {
     position: absolute;
-    width: 700px;
-    height: 700px;
-    top: -160px;
-    right: -180px;
+    width: 70rem;
+    height: 70rem;
+    top: -16rem;
+    right: -18rem;
     background: radial-gradient(
       ellipse at center,
       rgba(99, 102, 241, 0.12) 0%,
@@ -182,13 +183,13 @@ export const HeroWrapper = styled.section`
 
   /* Shape 1 — large circle, top-right */
   .float-el-1 {
-    width: 320px;
-    height: 320px;
+    width: 32rem;
+    height: 32rem;
     border-radius: var(--radius-full);
     background: radial-gradient(circle, var(--primary-200) 0%, transparent 70%);
     opacity: 0;
-    top: -80px;
-    right: -60px;
+    top: -8rem;
+    right: -6rem;
     --float-duration: 3s;
     --float-delay: 0ms;
     --fade-delay: 800ms;
@@ -196,8 +197,8 @@ export const HeroWrapper = styled.section`
 
   /* Shape 2 — rounded rectangle, bottom-right */
   .float-el-2 {
-    width: 180px;
-    height: 100px;
+    width: 18rem;
+    height: 10rem;
     border-radius: var(--radius-2xl);
     background: linear-gradient(
       135deg,
@@ -205,8 +206,8 @@ export const HeroWrapper = styled.section`
       rgba(99, 102, 241, 0.12) 100%
     );
     opacity: 0;
-    bottom: 80px;
-    right: 40px;
+    bottom: 8rem;
+    right: 4rem;
     --float-duration: 4s;
     --float-delay: 200ms;
     --fade-delay: 900ms;
@@ -214,8 +215,8 @@ export const HeroWrapper = styled.section`
 
   /* Shape 3 — small circle, center-right */
   .float-el-3 {
-    width: 100px;
-    height: 100px;
+    width: 10rem;
+    height: 10rem;
     border-radius: var(--radius-full);
     background: radial-gradient(
       circle,
@@ -232,8 +233,8 @@ export const HeroWrapper = styled.section`
 
   /* Shape 4 — accent pill, upper-center-right */
   .float-el-4 {
-    width: 140px;
-    height: 56px;
+    width: 14rem;
+    height: 5.6rem;
     border-radius: var(--radius-full);
     background: linear-gradient(
       135deg,
@@ -268,7 +269,7 @@ export const HeroWrapper = styled.section`
   /* ── Tablet ── */
   @media (min-width: 768px) and (max-width: 1023px) {
     .hero-content {
-      max-width: 600px;
+      max-width: 60rem;
     }
   }
 `;

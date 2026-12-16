@@ -66,7 +66,7 @@ const SavedJobs = () => {
   if (isLoading) {
     return (
       <Wrapper>
-        <h2>Saved Jobs</h2>
+        <h1 className="page-title">Saved Jobs</h1>
         <Loading center />
       </Wrapper>
     );
@@ -76,7 +76,7 @@ const SavedJobs = () => {
   if (isError) {
     return (
       <Wrapper>
-        <h2>Saved Jobs</h2>
+        <h1 className="page-title">Saved Jobs</h1>
         <EmptyState
           message="We couldn't load your saved jobs. Please try again."
           actionText="Retry"
@@ -90,7 +90,7 @@ const SavedJobs = () => {
   if (savedJobs.length === 0) {
     return (
       <Wrapper>
-        <h2>Saved Jobs</h2>
+        <h1 className="page-title">Saved Jobs</h1>
         <EmptyState
           message="You haven't saved any jobs yet"
           actionText="Browse Jobs"
@@ -102,9 +102,10 @@ const SavedJobs = () => {
 
   return (
     <Wrapper>
-      <h5>
+      <h1 className="page-title">Saved Jobs</h1>
+      <h2 className="results-count">
         {savedJobs.length} saved job{savedJobs.length !== 1 ? "s" : ""}
-      </h5>
+      </h2>
 
       <div className="jobs">
         {savedJobs.map((savedJob) => {

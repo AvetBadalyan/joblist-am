@@ -15,7 +15,7 @@ const Wrapper = styled.article`
     top: 0;
     left: 0;
     right: 0;
-    height: 4px;
+    height: 0.4rem;
     background: var(--gradient-accent);
     opacity: 0;
     transition: var(--transition);
@@ -44,12 +44,12 @@ const Wrapper = styled.article`
     align-items: center;
     gap: var(--space-3);
     /* Leave room for the absolutely-positioned bookmark button */
-    padding-right: calc(var(--space-6) + 44px);
+    padding-right: calc(var(--space-6) + 4.4rem);
   }
 
   .company-icon {
-    width: 48px;
-    height: 48px;
+    width: 4.8rem;
+    height: 4.8rem;
     display: grid;
     place-items: center;
     background: var(--gradient-accent);
@@ -69,7 +69,7 @@ const Wrapper = styled.article`
       font-size: var(--fs-sm);
       font-weight: 700;
       color: var(--grey-900);
-      line-height: 1.3;
+      line-height: var(--lh-snug);
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
@@ -80,7 +80,7 @@ const Wrapper = styled.article`
     p {
       margin: 0;
       color: var(--grey-500);
-      font-size: var(--fs-xs);
+      font-size: var(--fs-sm);
       font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
@@ -102,8 +102,8 @@ const Wrapper = styled.article`
     justify-content: center;
     border-radius: var(--radius-full);
     transition: var(--transition);
-    width: 44px;
-    height: 44px;
+    width: 4.4rem;
+    height: 4.4rem;
     flex-shrink: 0;
 
     &:hover {
@@ -154,7 +154,7 @@ const Wrapper = styled.article`
     display: inline-flex;
     align-items: center;
     gap: var(--space-1);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--grey-600);
     background: var(--grey-50);
     padding: var(--space-1) var(--space-2);
@@ -162,7 +162,7 @@ const Wrapper = styled.article`
 
     svg {
       color: var(--grey-400);
-      font-size: var(--fs-xs);
+      font-size: var(--fs-sm);
     }
   }
 
@@ -171,7 +171,7 @@ const Wrapper = styled.article`
     align-items: center;
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-full);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
@@ -203,14 +203,14 @@ const Wrapper = styled.article`
     gap: var(--space-1);
     color: var(--green-dark);
     font-weight: 700;
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     background: var(--green-light);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-full);
   }
 
   .posted-date {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--grey-500);
     padding-top: var(--space-3);
     border-top: 1px solid var(--grey-100);
@@ -220,20 +220,20 @@ const Wrapper = styled.article`
   @media (min-width: 576px) {
     header {
       padding: var(--space-6);
-      padding-right: calc(var(--space-6) + 44px);
+      padding-right: calc(var(--space-6) + 4.4rem);
       gap: var(--space-4);
     }
 
     .company-icon {
-      width: 56px;
-      height: 56px;
+      width: 5.6rem;
+      height: 5.6rem;
       font-size: var(--fs-lg);
-      border-radius: var(--radius-xl);
+      border-radius: var(--radius-lg);
     }
 
     .header-info {
       h3 {
-        font-size: var(--fs-md);
+        font-size: var(--fs-lg);
       }
 
       p {
@@ -268,7 +268,7 @@ const Wrapper = styled.article`
     }
 
     .job-type {
-      font-size: var(--fs-xs);
+      font-size: var(--fs-sm);
       padding: var(--space-2) var(--space-4);
     }
 

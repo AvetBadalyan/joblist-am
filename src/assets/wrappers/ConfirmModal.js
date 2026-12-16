@@ -13,9 +13,9 @@ export const Backdrop = styled.div`
 export const ModalBox = styled.div`
   background: var(--white);
   padding: var(--space-8);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-4);
-  max-width: 400px;
+  max-width: 40rem;
   width: 100%;
 
   h4 {
@@ -27,7 +27,7 @@ export const ModalBox = styled.div`
   p {
     color: var(--grey-600);
     margin-bottom: var(--space-6);
-    line-height: 1.6;
+    line-height: var(--lh-body);
   }
 
   .modal-actions {
@@ -41,11 +41,11 @@ export const ModalBox = styled.div`
     color: var(--grey-700);
     border: none;
     padding: var(--space-2) var(--space-4);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     letter-spacing: var(--letterSpacing);
     cursor: pointer;
     transition: var(--transition);
-    min-height: 44px;
+    min-height: 4.4rem;
 
     &:hover {
       background: var(--grey-300);
@@ -57,12 +57,12 @@ export const ModalBox = styled.div`
     color: var(--white);
     border: none;
     padding: var(--space-2) var(--space-4);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     letter-spacing: var(--letterSpacing);
     cursor: pointer;
     transition: var(--transition);
     font-weight: 600;
-    min-height: 44px;
+    min-height: 4.4rem;
 
     &:hover {
       background: color-mix(in srgb, var(--red-dark) 85%, black);

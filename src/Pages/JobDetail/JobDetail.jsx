@@ -216,7 +216,7 @@ const JobDetail = () => {
             <span>Back to Jobs</span>
           </Link>
           <div className="error-container">
-            <h3>Job Not Found</h3>
+            <h1>Job Not Found</h1>
             <p>
               The job you're looking for doesn't exist or may have been removed.
             </p>
@@ -263,7 +263,7 @@ const JobDetail = () => {
                 {company_name?.charAt(0) || "C"}
               </div>
               <div className="job-title-section">
-                <h2>{title}</h2>
+                <h1>{title}</h1>
                 <p className="company-name">{company_name}</p>
               </div>
               {isCandidate && (

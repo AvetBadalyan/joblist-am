@@ -4,6 +4,7 @@ const Wrapper = styled.section`
   display: grid;
   align-items: center;
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(135deg, var(--grey-50) 0%, var(--white) 100%);
   padding: var(--space-8) var(--space-4);
 
@@ -13,7 +14,7 @@ const Wrapper = styled.section`
   }
 
   .form {
-    max-width: 440px;
+    max-width: 44rem;
     border: 1px solid var(--grey-100);
     position: relative;
     overflow: hidden;
@@ -24,12 +25,12 @@ const Wrapper = styled.section`
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 0.4rem;
       background: var(--gradient-accent);
     }
   }
 
-  h3 {
+  h1 {
     text-align: center;
     font-size: var(--fs-2xl);
     margin-bottom: var(--space-8);
@@ -44,10 +45,14 @@ const Wrapper = styled.section`
 
   .btn {
     margin-top: var(--space-6);
-    height: 48px;
+    height: 4.8rem;
   }
 
   .member-btn {
+    margin-inline-start: var(--space-1);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
     background: transparent;
     border: transparent;
     color: var(--primary-600);
@@ -121,7 +126,7 @@ const Wrapper = styled.section`
     text-align: center;
     color: var(--grey-600);
     font-size: var(--fs-sm);
-    line-height: 1.6;
+    line-height: var(--lh-body);
   }
 
   /* Inline validation error under a field / on reset pages */
@@ -180,6 +185,9 @@ const Wrapper = styled.section`
   }
 
   .forgot-password-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
     color: var(--primary-600);
     font-size: var(--fs-sm);
     font-weight: 600;

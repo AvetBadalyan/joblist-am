@@ -1,4 +1,13 @@
-const FormRow = ({ type, name, value, handleChange, labelText, onBlur }) => {
+const FormRow = ({
+  type,
+  name,
+  value,
+  handleChange,
+  labelText,
+  onBlur,
+  error,
+}) => {
+  const errorId = error ? `${name}-error` : undefined;
   return (
     <div className="form-row">
       <label htmlFor={name} className="form-label">
@@ -12,7 +21,14 @@ const FormRow = ({ type, name, value, handleChange, labelText, onBlur }) => {
         onChange={handleChange}
         onBlur={onBlur}
         className="form-input"
+        aria-describedby={errorId}
+        aria-invalid={error ? "true" : undefined}
       />
+      {error && (
+        <p id={errorId} className="field-error" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 };

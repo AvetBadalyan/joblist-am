@@ -94,7 +94,7 @@ const ApplicantCard = ({ application, onStatusChange, isUpdating = false }) => {
       <div className="applicant-header">
         <div className="avatar">{getInitials(candidate_name)}</div>
         <div className="applicant-info">
-          <h4>{candidate_name}</h4>
+          <h2>{candidate_name}</h2>
           <p className="email">{candidate_email}</p>
         </div>
         <div className="status-wrapper">
@@ -154,7 +154,7 @@ const ApplicantCard = ({ application, onStatusChange, isUpdating = false }) => {
             aria-label="Cover letter content"
           >
             <div className="cover-letter-header">
-              <h5>Cover Letter</h5>
+              <h3>Cover Letter</h3>
               <button
                 type="button"
                 className="close-btn"

@@ -5,16 +5,16 @@ const Button = styled.button`
   background: transparent;
   border: none;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: var(--space-2);
   display: flex;
   align-items: center;
   justify-content: center;
   color: ${(props) =>
     props.$isSaved ? "var(--primary-500)" : "var(--grey-400)"};
   transition: var(--transition);
-  border-radius: var(--borderRadius);
-  min-width: 44px;
-  min-height: 44px;
+  border-radius: var(--radius-lg);
+  min-width: 4.4rem;
+  min-height: 4.4rem;
 
   &:hover:not(:disabled) {
     color: var(--primary-500);

@@ -32,7 +32,7 @@ export const TestimonialWrapper = styled.section`
     font-family: var(--font-heading);
     font-size: var(--fs-3xl);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: var(--lh-tight);
     letter-spacing: var(--letterSpacing);
     background: var(--gradient-accent);
     -webkit-background-clip: text;
@@ -42,7 +42,7 @@ export const TestimonialWrapper = styled.section`
   }
 
   .section-subtitle {
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     color: var(--grey-500);
     max-width: 52ch;
     margin: 0 auto;
@@ -104,8 +104,8 @@ export const TestimonialWrapper = styled.section`
   }
 
   .dot {
-    width: 10px;
-    height: 10px;
+    width: 1rem;
+    height: 1rem;
     border-radius: var(--radius-full);
     background: var(--grey-300);
     border: none;
@@ -178,7 +178,7 @@ export const TestimonialCardWrapper = styled.article`
   border-radius: var(--radius-2xl);
   border: 1px solid var(--grey-100);
   /* Left border accent */
-  border-left: 4px solid var(--primary-500);
+  border-left: var(--border-accent-w) solid var(--primary-500);
   box-shadow: var(--shadow-card);
   padding: var(--space-8);
   display: flex;
@@ -212,7 +212,7 @@ export const TestimonialCardWrapper = styled.article`
   .quote-text {
     font-size: var(--fs-base);
     color: var(--grey-700);
-    line-height: 1.7;
+    line-height: var(--lh-body);
     font-style: italic;
     margin: 0;
     /* Ensure text doesn't run behind the quote icon */
@@ -243,11 +243,11 @@ export const TestimonialCardWrapper = styled.article`
     font-weight: 700;
     color: var(--grey-900);
     margin: 0;
-    line-height: 1.3;
+    line-height: var(--lh-snug);
   }
 
   .author-role {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -261,9 +261,9 @@ export const TestimonialCardWrapper = styled.article`
 `;
 
 export const AvatarCircle = styled.div`
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
+  width: 4.8rem;
+  height: 4.8rem;
+  min-width: 4.8rem;
   border-radius: var(--radius-full);
   background: var(--gradient-accent);
   display: grid;

@@ -12,20 +12,20 @@ export const SkeletonBase = styled.div`
 `;
 
 export const SkeletonLine = styled(SkeletonBase)`
-  height: ${(props) => props.height || "1rem"};
+  height: ${(props) => props.height || "1.6rem"};
   width: ${(props) => props.width || "100%"};
   margin-bottom: ${(props) => props.mb || "0"};
 `;
 
 export const SkeletonCircle = styled(SkeletonBase)`
-  width: ${(props) => props.size || "50px"};
-  height: ${(props) => props.size || "50px"};
+  width: ${(props) => props.size || "5rem"};
+  height: ${(props) => props.size || "5rem"};
   border-radius: var(--radius-full);
 `;
 
 export const JobCardSkeletonWrapper = styled.div`
   background: var(--white);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-2);
   padding: var(--space-6);
   margin-bottom: var(--space-4);
@@ -50,8 +50,8 @@ export const JobCardSkeletonWrapper = styled.div`
 
 export const StatCardSkeletonWrapper = styled.div`
   background: var(--white);
-  border-radius: var(--borderRadius);
-  border-bottom: 5px solid var(--grey-200);
+  border-radius: var(--radius-lg);
+  border-bottom: var(--border-accent-w) solid var(--grey-200);
   padding: var(--space-8);
 
   .skeleton-stat-header {
@@ -61,18 +61,18 @@ export const StatCardSkeletonWrapper = styled.div`
   }
 
   .skeleton-count {
-    width: 60px;
-    height: 48px;
+    width: 6rem;
+    height: 4.8rem;
   }
 
   .skeleton-icon {
-    width: 60px;
-    height: 60px;
-    border-radius: var(--borderRadius);
+    width: 6rem;
+    height: 6rem;
+    border-radius: var(--radius-lg);
   }
 
   .skeleton-stat-title {
-    height: 1rem;
+    height: 1.6rem;
     width: 80%;
     margin-top: var(--space-4);
   }

@@ -8,7 +8,7 @@
 
 .app-error-notice {
   position: relative;
-  z-index: 1000;
+  z-index: var(--z-modal);
   border-bottom: 1px solid var(--grey-200);
 }
 
@@ -19,6 +19,7 @@
 
 .app-error-page {
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-content: center;
   justify-items: center;
@@ -39,8 +40,11 @@
 
 /* Google Fonts loaded async in HTML - no @import needed */
 
+/* 62.5% base → 1rem = 10px, making px↔rem arithmetic trivial:
+   1.4rem = 14px, 1.6rem = 16px, 4.4rem = 44px, etc.
+   Body resets the working size to 1.6rem so text renders at 16px. */
 html {
-  font-size: 100%;
+  font-size: 62.5%;
 }
 
 :root {
@@ -127,45 +131,49 @@ html {
   --font-heading: "Plus Jakarta Sans", sans-serif;
   --font-body: "Inter", sans-serif;
 
-  /* Type Scale — xs→2xl carry body/UI text; 3xl→stat are display sizes
-     for headings, the hero, and the animated stat counters. */
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-md: 1.125rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.5rem;
-  --fs-2xl: 1.875rem;
-  --fs-3xl: 2.25rem;
-  --fs-4xl: 3rem;
-  --fs-stat: 3.5rem;
+  /* Type Scale — sm→2xl carry body/UI text; 3xl→stat are display sizes
+     for headings, the hero, and the animated stat counters.
+     Values at 62.5% base (1rem = 10px): divide px by 10 to get rem. */
+  --fs-sm: 1.4rem;
+  --fs-base: 1.6rem;
+  --fs-lg: 2rem;
+  --fs-xl: 2.4rem;
+  --fs-2xl: 3rem;
+  --fs-3xl: 3.6rem;
+  --fs-4xl: 4.8rem;
+  --fs-stat: 5.6rem;
 
+  /* Line heights: tight = headings, snug = card titles/inputs, body = prose.
+     Unitless 1 (icon centering) and the hero headline's 1.1 stay literal. */
+  --lh-tight: 1.2;
+  --lh-snug: 1.4;
+  --lh-body: 1.6;
   /* ===== SPACING ===== */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.2rem;
+  --space-4: 1.6rem;
+  --space-6: 2.4rem;
+  --space-8: 3.2rem;
+  --space-12: 4.8rem;
+  --space-16: 6.4rem;
 
   /* ===== LAYOUT ===== */
   --max-width: 1200px;
-  --fixed-width: 500px;
+  --fixed-width: 50rem;
   --fluid-width: 90vw;
-  --nav-height: 4.5rem;
+  --nav-height: 7.2rem;
   /* Single source of truth for the page gutter (side padding).
      Every contained region uses --container-padding so the nav, page
      sections, and content all line up on the same vertical edges. */
   --container-padding: var(--space-4);
 
   /* ===== BORDERS ===== */
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-lg: 1.2rem;
+  --radius-2xl: 2.4rem;
   --radius-full: 9999px;
-  --borderRadius: var(--radius-lg);
+  /* Accent stroke: stat-card bottom border, status and quote left borders */
+  --border-accent-w: 0.4rem;
 
   /* ===== SHADOWS ===== */
   /* Neutral elevation scale sm→4 (each level lifts higher). card/card-hover
@@ -190,14 +198,12 @@ html {
   /* ===== MOTION ===== */
   /* One shared easing curve for the whole app (Material "standard"). */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  /* Raw durations — use with the `animation` shorthand. spinner and pulse
-     share a value today but stay separate so each animation can be tuned
-     independently; scroll is the slow marquee for the logo strip. */
+  /* Raw durations — use with the `animation` shorthand. spinner also drives
+     the badge pulse; scroll is the slow marquee for the logo strip. */
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-entrance: 600ms;
   --duration-spinner: 800ms;
-  --duration-pulse: 800ms;
   /* Logo-strip marquee: shorter loop on mobile since fewer logos are visible. */
   --duration-scroll: 30s;
   --duration-scroll-mobile: 20s;
@@ -238,8 +244,9 @@ html {
 body {
   background: var(--backgroundColor);
   font-family: var(--font-body);
+  font-size: var(--fs-base);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: var(--lh-body);
   color: var(--textColor);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -256,10 +263,10 @@ h3,
 h4,
 h5 {
   margin: 0;
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-4);
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--lh-tight);
   color: var(--grey-900);
   letter-spacing: -0.02em;
 }
@@ -323,7 +330,7 @@ ul {
   border: none;
   border-radius: var(--radius-lg);
   letter-spacing: var(--letterSpacing);
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-3) var(--space-6);
   font-weight: 600;
   font-size: var(--fs-sm);
   box-shadow: var(--shadow-2);
@@ -384,8 +391,8 @@ ul {
 
 .btn-hero {
   font-size: var(--fs-base);
-  padding: 1rem 2rem;
-  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-8);
+  border-radius: var(--radius-lg);
 }
 
 .btn-danger {
@@ -450,12 +457,12 @@ ul {
 .form-textarea,
 .form-select {
   width: 100%;
-  padding: 0.5rem 1rem;
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--grey-50);
   border: 2px solid var(--grey-200);
   font-size: var(--fs-base);
-  line-height: 1.4;
+  line-height: var(--lh-snug);
   color: var(--grey-800);
   transition: all var(--transition-fast);
 }
@@ -486,7 +493,7 @@ ul {
 .form-input,
 .form-select,
 .btn-block {
-  height: 48px;
+  height: 4.8rem;
 }
 
 .form-row {
@@ -494,7 +501,7 @@ ul {
 }
 
 .form-textarea {
-  height: 120px;
+  height: 12rem;
   resize: vertical;
 }
 
@@ -517,8 +524,8 @@ ul {
 }
 
 .loading {
-  width: 3rem;
-  height: 3rem;
+  width: 4.8rem;
+  height: 4.8rem;
   border: 3px solid var(--grey-200);
   border-radius: var(--radius-full);
   border-top-color: var(--primary-500);
@@ -536,10 +543,10 @@ ul {
 
 .title-underline {
   background: var(--gradient-accent);
-  width: 5rem;
-  height: 4px;
+  width: 8rem;
+  height: 0.4rem;
   margin: 0 auto;
-  margin-top: -0.75rem;
+  margin-top: calc(var(--space-3) * -1);
   border-radius: var(--radius-full);
 }
 
@@ -552,6 +559,7 @@ ul {
 
 .full-page {
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* ===== TOASTIFY OVERRIDES ===== */
@@ -617,8 +625,8 @@ ul {
 
 /* ===== SCROLLBAR STYLING ===== */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 0.8rem;
+  height: 0.8rem;
 }
 
 ::-webkit-scrollbar-track {
@@ -646,6 +654,7 @@ ul {
   display: grid;
   grid-template-columns: 1fr;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .dashboard-page {

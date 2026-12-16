@@ -22,7 +22,7 @@ const Wrapper = styled.div`
 
   .btn {
     flex: 1;
-    min-height: 48px;
+    min-height: 4.8rem;
   }
 
   /* Cancel: neutral, clearly secondary to the gradient submit button */

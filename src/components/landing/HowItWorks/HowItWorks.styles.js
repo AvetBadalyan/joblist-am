@@ -47,11 +47,11 @@ export const HowItWorksWrapper = styled.section`
   }
 
   .section-subtitle {
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     color: var(--grey-500);
     max-width: 52ch;
     margin: 0 auto;
-    line-height: 1.7;
+    line-height: var(--lh-body);
   }
 
   /* ── Tracks container: 2-col on desktop, 1-col on mobile ── */
@@ -113,12 +113,12 @@ export const TrackWrapper = styled.div`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 3.6rem;
+    height: 3.6rem;
     border-radius: var(--radius-lg);
     background: var(--gradient-accent);
     color: var(--white);
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     flex-shrink: 0;
   }
 
@@ -160,8 +160,8 @@ export const TrackWrapper = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 4.4rem;
+    height: 4.4rem;
     border-radius: 50%;
     background: var(--gradient-accent);
     color: var(--white);
@@ -178,7 +178,7 @@ export const TrackWrapper = styled.div`
      Delay matches the step's slideUp delay so the pulse kicks in
      just as the badge lands in its final position. */
   .step-badge.animate {
-    animation: badgePulse var(--duration-pulse) var(--ease) forwards;
+    animation: badgePulse var(--duration-spinner) var(--ease) forwards;
   }
 
   /* ── Gradient connector line between steps ── */
@@ -226,7 +226,7 @@ export const TrackWrapper = styled.div`
   }
 
   .step-title {
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     font-weight: 700;
     color: var(--grey-900);
   }
@@ -234,7 +234,7 @@ export const TrackWrapper = styled.div`
   .step-description {
     font-size: var(--fs-sm);
     color: var(--grey-500);
-    line-height: 1.6;
+    line-height: var(--lh-body);
     margin: 0;
   }
 

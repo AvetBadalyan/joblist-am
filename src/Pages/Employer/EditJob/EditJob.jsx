@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { toast } from "react-toastify";
 import Wrapper from "../../../assets/wrappers/DashboardFormPage";
 import FormRow from "../../../components/FormRow/FormRow";
 import FormRowSelect from "../../../components/FormRow/FormRowSelect";
@@ -29,6 +28,8 @@ import { loadSupabase } from "../../../utils/loadSupabase";
  * 7. Redirects to /employer dashboard with success message on submit
  *
  */
+const EMPTY_ERRORS = { title: "", location: "", description: "", salary: "" };
+
 const EditJob = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ const EditJob = () => {
   // Local state for fetching and validation
   const [isFetching, setIsFetching] = useState(true);
   const [fetchError, setFetchError] = useState("");
-  const [salaryError, setSalaryError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState(EMPTY_ERRORS);
 
   /**
    * Fetch job data on component mount
@@ -130,29 +131,30 @@ const EditJob = () => {
     const value = e.target.value;
     dispatch(handleChange({ name, value }));
 
-    // Clear salary error when user modifies salary fields
-    if (name === "salary_min" || name === "salary_max") {
-      setSalaryError("");
+    // Clear a field's error as soon as the user starts correcting it
+    const errorKey =
+      name === "salary_min" || name === "salary_max" ? "salary" : name;
+    if (fieldErrors[errorKey]) {
+      setFieldErrors((prev) => ({ ...prev, [errorKey]: "" }));
     }
   };
 
   /**
-   * Validate salary range: max must be >= min if both are provided
+   * Validate required fields and the salary range (max >= min when both set)
    * @returns {boolean} True if valid, false otherwise
    */
-  const validateSalary = () => {
-    if (salary_min && salary_max) {
-      const minSalary = Number(salary_min);
-      const maxSalary = Number(salary_max);
-      if (maxSalary < minSalary) {
-        setSalaryError(
-          "Maximum salary must be greater than or equal to minimum salary",
-        );
-        return false;
-      }
-    }
-    setSalaryError("");
-    return true;
+  const validateForm = () => {
+    const errors = {
+      title: title.trim() ? "" : "Job title is required",
+      location: location.trim() ? "" : "Location is required",
+      description: description.trim() ? "" : "Job description is required",
+      salary:
+        salary_min && salary_max && Number(salary_max) < Number(salary_min)
+          ? "Maximum salary must be greater than or equal to minimum salary"
+          : "",
+    };
+    setFieldErrors(errors);
+    return !Object.values(errors).some(Boolean);
   };
 
   /**
@@ -162,14 +164,8 @@ const EditJob = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validate required fields
-    if (!title || !location || !description) {
-      toast.error("Please fill out all required fields");
-      return;
-    }
-
-    // Validate salary range
-    if (!validateSalary()) {
+    // Validate fields; errors render inline next to each input
+    if (!validateForm()) {
       return;
     }
 
@@ -218,7 +214,7 @@ const EditJob = () => {
     return (
       <Wrapper>
         <div className="form">
-          <h3>Error</h3>
+          <h1>Error</h1>
           <p className="fetch-error">{fetchError}</p>
           <button
             type="button"
@@ -234,8 +230,8 @@ const EditJob = () => {
 
   return (
     <Wrapper>
-      <form className="form" onSubmit={handleSubmit}>
-        <h3>Edit Job</h3>
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        <h1>Edit Job</h1>
 
         {/* Display company name from profile (read-only) */}
         <p className="form-subtitle">
@@ -251,6 +247,7 @@ const EditJob = () => {
             labelText="Job Title *"
             value={title}
             handleChange={handleJobInput}
+            error={fieldErrors.title}
           />
 
           {/* Location - Required */}
@@ -260,6 +257,7 @@ const EditJob = () => {
             labelText="Location *"
             value={location}
             handleChange={handleJobInput}
+            error={fieldErrors.location}
           />
 
           {/* Job Type - Required (select) */}
@@ -301,8 +299,14 @@ const EditJob = () => {
               value={salary_max}
               onChange={handleJobInput}
               className="form-input"
+              aria-describedby={fieldErrors.salary ? "salary-error" : undefined}
+              aria-invalid={fieldErrors.salary ? "true" : undefined}
             />
-            {salaryError && <p className="field-error">{salaryError}</p>}
+            {fieldErrors.salary && (
+              <p id="salary-error" className="field-error" role="alert">
+                {fieldErrors.salary}
+              </p>
+            )}
           </div>
 
           {/* Description - Required (textarea, spans full width) */}
@@ -313,6 +317,7 @@ const EditJob = () => {
               value={description}
               handleChange={handleJobInput}
               required
+              error={fieldErrors.description}
             />
           </div>
 

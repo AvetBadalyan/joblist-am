@@ -60,14 +60,14 @@ const Wrapper = styled.nav`
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 4.4rem;
+    height: 4.4rem;
     background: transparent;
     border: none;
     cursor: pointer;
     color: var(--grey-700);
     font-size: var(--fs-xl);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     transition: var(--transition);
 
     &:hover {
@@ -120,13 +120,13 @@ const Wrapper = styled.nav`
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    min-height: 4.4rem;
     padding: var(--space-2) var(--space-4);
     color: var(--grey-600);
     font-size: var(--fs-sm);
     letter-spacing: var(--letterSpacing);
     text-transform: capitalize;
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     transition: var(--transition);
 
     &:hover {
@@ -145,7 +145,7 @@ const Wrapper = styled.nav`
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 44px;
+    min-height: 4.4rem;
     padding: var(--space-2) var(--space-4);
     font-size: var(--fs-sm);
     text-decoration: none;
@@ -180,12 +180,12 @@ const Wrapper = styled.nav`
     align-items: center;
     justify-content: center;
     width: 100%;
-    min-height: 44px;
+    min-height: 4.4rem;
     padding: var(--space-2) var(--space-4);
     background: var(--grey-100);
     color: var(--grey-700);
     border: none;
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     cursor: pointer;
     text-transform: capitalize;
     letter-spacing: var(--letterSpacing);
@@ -226,13 +226,13 @@ const Wrapper = styled.nav`
       position: absolute;
       top: calc(100% + var(--space-2));
       right: 0;
-      min-width: 10rem;
+      min-width: 16rem;
       margin-top: 0;
       padding: var(--space-2);
       background: var(--white);
       box-shadow: var(--shadow-3);
       border: 1px solid var(--grey-100);
-      border-radius: var(--borderRadius);
+      border-radius: var(--radius-lg);
       z-index: var(--z-nav-dropdown);
     }
   }

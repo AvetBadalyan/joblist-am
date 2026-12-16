@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 const Wrapper = styled.article`
   background: var(--white);
-  border-radius: var(--borderRadius);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-2);
   transition: var(--transition);
   overflow: hidden;
@@ -11,17 +11,18 @@ const Wrapper = styled.article`
     box-shadow: var(--shadow-3);
   }
 
-  .card-header {
+  .applicant-header {
     padding: var(--space-6);
     border-bottom: 1px solid var(--grey-100);
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-4);
   }
 
   .avatar {
-    width: 50px;
-    height: 50px;
+    width: 5rem;
+    height: 5rem;
     display: grid;
     place-items: center;
     background: var(--primary-100);
@@ -32,16 +33,20 @@ const Wrapper = styled.article`
     color: var(--primary-600);
 
     @media (max-width: 575.98px) {
-      width: 44px;
-      height: 44px;
-      font-size: var(--fs-md);
+      width: 4.4rem;
+      height: 4.4rem;
+      font-size: var(--fs-lg);
     }
   }
 
+  .status-wrapper {
+    flex-shrink: 0;
+  }
   .applicant-info {
-    flex: 1;
+    flex: 1 1 14rem;
+    min-width: 0;
 
-    h4 {
+    h2 {
       margin: 0 0 var(--space-1) 0;
       font-size: var(--fs-base);
       letter-spacing: 0;
@@ -53,17 +58,15 @@ const Wrapper = styled.article`
       color: var(--grey-500);
       font-size: var(--fs-sm);
       letter-spacing: var(--letterSpacing);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      overflow-wrap: anywhere;
     }
   }
 
-  .card-body {
+  .applicant-content {
     padding: var(--space-6);
   }
 
-  .meta-row {
+  .applicant-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -77,6 +80,7 @@ const Wrapper = styled.article`
     gap: var(--space-2);
     font-size: var(--fs-sm);
     color: var(--grey-600);
+    overflow-wrap: anywhere;
 
     svg {
       color: var(--grey-400);
@@ -85,14 +89,22 @@ const Wrapper = styled.article`
     }
   }
 
-  .view-cover-letter-btn {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .view-cover-letter-btn,
+  .view-resume-btn {
     display: inline-flex;
+    min-height: 3.6rem;
+    text-decoration: none;
     align-items: center;
     gap: var(--space-2);
     background: var(--primary-50);
     color: var(--primary-600);
     padding: var(--space-2) var(--space-4);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     font-size: var(--fs-sm);
     font-weight: 500;
     letter-spacing: var(--letterSpacing);
@@ -105,7 +117,8 @@ const Wrapper = styled.article`
     }
   }
 
-  .view-cover-letter-btn:hover {
+  .view-cover-letter-btn:hover,
+  .view-resume-btn:hover {
     background: var(--primary-100);
     color: var(--primary-700);
   }
@@ -122,7 +135,7 @@ const Wrapper = styled.article`
     justify-content: space-between;
     margin-bottom: var(--space-3);
 
-    h5 {
+    h3 {
       margin: 0;
       font-size: var(--fs-sm);
       color: var(--grey-700);
@@ -134,10 +147,10 @@ const Wrapper = styled.article`
       cursor: pointer;
       padding: var(--space-2);
       color: var(--grey-500);
-      border-radius: var(--borderRadius);
+      border-radius: var(--radius-lg);
       transition: var(--transition);
-      min-width: 44px;
-      min-height: 44px;
+      min-width: 4.4rem;
+      min-height: 4.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,46 +166,12 @@ const Wrapper = styled.article`
     }
   }
 
-  .cover-letter-content {
+  .cover-letter-text {
     color: var(--grey-600);
-    line-height: 1.6;
+    line-height: var(--lh-body);
     font-size: var(--fs-sm);
     margin: 0;
     white-space: pre-wrap;
-  }
-
-  .status-badge {
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--borderRadius);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    text-transform: capitalize;
-    white-space: nowrap;
-
-    &.applied {
-      background: var(--status-applied-bg);
-      color: var(--status-applied-text);
-    }
-
-    &.reviewing {
-      background: var(--status-reviewing-bg);
-      color: var(--status-reviewing-text);
-    }
-
-    &.interview {
-      background: var(--status-interview-bg);
-      color: var(--status-interview-text);
-    }
-
-    &.offer {
-      background: var(--status-offer-bg);
-      color: var(--status-offer-text);
-    }
-
-    &.rejected {
-      background: var(--status-rejected-bg);
-      color: var(--status-rejected-text);
-    }
   }
 `;
 

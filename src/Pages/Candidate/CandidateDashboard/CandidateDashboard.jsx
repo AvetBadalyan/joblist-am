@@ -95,7 +95,7 @@ const CandidateDashboard = () => {
     <Wrapper>
       {/* Welcome Header */}
       <div className="dashboard-header">
-        <h2 className="welcome-text">Welcome, {user?.name || "Candidate"}!</h2>
+        <h1 className="welcome-text">Welcome, {user?.name || "Candidate"}!</h1>
         <p className="subtitle">
           Track your job applications and discover new opportunities
         </p>
@@ -112,7 +112,7 @@ const CandidateDashboard = () => {
 
       {/* Application Status Breakdown */}
       <div className="status-breakdown">
-        <h4>Applications by Status</h4>
+        <h2>Applications by Status</h2>
         <div className="status-list">
           {statusBreakdown.map(({ status, label, count }) => (
             <div key={status} className={`status-item ${status}`}>
@@ -125,7 +125,7 @@ const CandidateDashboard = () => {
 
       {/* Quick Actions */}
       <div className="quick-actions">
-        <h4>Quick Actions</h4>
+        <h2>Quick Actions</h2>
         <div className="actions-container">
           <Link to="/jobs" className="action-link">
             <FaSearch aria-hidden="true" />

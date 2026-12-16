@@ -183,10 +183,10 @@ function Register() {
   }, [user, navigate, searchParams]);
 
   return (
-    <Wrapper className="full-page">
-      <form className="form" onSubmit={onSubmit}>
+    <Wrapper as="main" className="full-page">
+      <form className="form" onSubmit={onSubmit} noValidate>
         <Logo />
-        <h3>{values.isMember ? "Login" : "Register"}</h3>
+        <h1>{values.isMember ? "Login" : "Register"}</h1>
 
         {/* Persistent auth error with contextual next steps */}
         {authError && (
@@ -230,7 +230,11 @@ function Register() {
           handleChange={handleChange}
           onBlur={handleEmailBlur}
         />
-        {emailError && <p className="form-error">{emailError}</p>}
+        {emailError && (
+          <p className="form-error" role="alert">
+            {emailError}
+          </p>
+        )}
 
         {/* Password field */}
         <FormRow
@@ -319,7 +323,9 @@ function Register() {
               onBlur={handleCompanyNameBlur}
             />
             {companyNameError && (
-              <p className="form-error">{companyNameError}</p>
+              <p className="form-error" role="alert">
+                {companyNameError}
+              </p>
             )}
             <p className="fields-note">Optional: Additional company info</p>
             <FormRow

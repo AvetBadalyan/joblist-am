@@ -46,10 +46,10 @@ function ResetPassword() {
   };
 
   return (
-    <Wrapper className="full-page">
-      <form className="form" onSubmit={handleSubmit}>
+    <Wrapper as="main" className="full-page">
+      <form className="form" onSubmit={handleSubmit} noValidate>
         <Logo />
-        <h3>Set a new password</h3>
+        <h1>Set a new password</h1>
 
         <p className="auth-hint">
           Choose a new password for your account.

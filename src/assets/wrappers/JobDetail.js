@@ -5,6 +5,7 @@ const Wrapper = styled.main`
   max-width: var(--max-width);
   margin: 0 auto;
   min-height: 100vh;
+  min-height: 100dvh;
   background: linear-gradient(180deg, var(--grey-50) 0%, var(--white) 100%);
 
   .back-link {
@@ -19,7 +20,7 @@ const Wrapper = styled.main`
     transition: var(--transition);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-lg);
-    min-height: 44px;
+    min-height: 4.4rem;
 
     &:hover {
       background: var(--grey-100);
@@ -32,7 +33,7 @@ const Wrapper = styled.main`
   }
 
   .loading-container {
-    min-height: 400px;
+    min-height: 40rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -45,7 +46,7 @@ const Wrapper = styled.main`
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-card);
 
-    h3 {
+    h1 {
       color: var(--grey-800);
       margin-bottom: var(--space-4);
     }
@@ -80,12 +81,12 @@ const Wrapper = styled.main`
   }
 
   .company-icon {
-    width: 56px;
-    height: 56px;
+    width: 5.6rem;
+    height: 5.6rem;
     display: grid;
     place-items: center;
     background: var(--gradient-accent);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     font-size: var(--fs-lg);
     font-weight: 700;
     text-transform: uppercase;
@@ -97,7 +98,7 @@ const Wrapper = styled.main`
   .job-title-section {
     flex: 1;
 
-    h2 {
+    h1 {
       margin: 0 0 var(--space-2) 0;
       font-size: var(--fs-lg);
       font-weight: 800;
@@ -149,7 +150,7 @@ const Wrapper = styled.main`
     display: inline-flex;
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-full);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
@@ -187,7 +188,7 @@ const Wrapper = styled.main`
     }
 
     h3 {
-      font-size: var(--fs-md);
+      font-size: var(--fs-lg);
       font-weight: 700;
       color: var(--grey-900);
       margin-bottom: var(--space-3);
@@ -195,7 +196,7 @@ const Wrapper = styled.main`
 
     p {
       color: var(--grey-600);
-      line-height: 1.8;
+      line-height: var(--lh-body);
       margin: 0;
     }
   }
@@ -213,7 +214,7 @@ const Wrapper = styled.main`
     margin-bottom: var(--space-6);
 
     h3 {
-      font-size: var(--fs-md);
+      font-size: var(--fs-lg);
       font-weight: 700;
       color: var(--grey-900);
       margin: 0;
@@ -226,9 +227,9 @@ const Wrapper = styled.main`
     font-size: var(--fs-base);
     font-weight: 700;
     margin-bottom: var(--space-4);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     background: var(--gradient-accent);
-    min-height: 48px;
+    min-height: 4.8rem;
 
     &:hover {
       transform: translateY(-2px);
@@ -244,7 +245,7 @@ const Wrapper = styled.main`
     padding: var(--space-4);
     background: var(--green-light);
     color: var(--green-dark);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     font-weight: 600;
     margin-bottom: var(--space-4);
 
@@ -261,7 +262,7 @@ const Wrapper = styled.main`
     padding: var(--space-4);
     background: var(--grey-100);
     color: var(--grey-600);
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-lg);
     font-weight: 600;
     margin-bottom: var(--space-4);
 
@@ -291,12 +292,12 @@ const Wrapper = styled.main`
     }
 
     .company-icon {
-      width: 64px;
-      height: 64px;
+      width: 6.4rem;
+      height: 6.4rem;
       font-size: var(--fs-xl);
     }
 
-    .job-title-section h2 {
+    .job-title-section h1 {
       font-size: var(--fs-xl);
     }
 
@@ -322,7 +323,7 @@ const Wrapper = styled.main`
   @media (min-width: 768px) {
     .job-detail-container {
       display: grid;
-      grid-template-columns: 1fr 320px;
+      grid-template-columns: 1fr 32rem;
     }
 
     .job-sidebar {
@@ -337,8 +338,8 @@ const Wrapper = styled.main`
     }
 
     .company-icon {
-      width: 72px;
-      height: 72px;
+      width: 7.2rem;
+      height: 7.2rem;
       font-size: var(--fs-2xl);
     }
 

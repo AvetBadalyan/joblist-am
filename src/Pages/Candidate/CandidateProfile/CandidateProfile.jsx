@@ -88,8 +88,8 @@ const CandidateProfile = () => {
 
   return (
     <Wrapper>
-      <form className="form" onSubmit={handleSubmit}>
-        <h3>profile</h3>
+      <form className="form" onSubmit={handleSubmit} noValidate>
+        <h1>Profile</h1>
         <div className="form-center">
           {/* Name field - required */}
           <div>

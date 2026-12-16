@@ -156,7 +156,7 @@ const Wrapper = styled.section`
     font-family: var(--font-heading);
     font-size: var(--fs-3xl);
     font-weight: 800;
-    line-height: 1.15;
+    line-height: var(--lh-tight);
     letter-spacing: var(--letterSpacing);
     /* Gradient text */
     background: var(--gradient-accent);
@@ -168,14 +168,14 @@ const Wrapper = styled.section`
 
   .section-description {
     color: var(--grey-500);
-    font-size: var(--fs-md);
+    font-size: var(--fs-lg);
     max-width: 52ch;
     margin: 0 auto;
   }
 
   /* ── Loading ── */
   .loading-container {
-    min-height: 200px;
+    min-height: 20rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -186,11 +186,11 @@ const Wrapper = styled.section`
     text-align: center;
     padding: var(--space-12) var(--space-4);
     background: var(--grey-50);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
 
     p {
       color: var(--grey-500);
-      font-size: var(--fs-md);
+      font-size: var(--fs-lg);
       margin: 0;
     }
   }
@@ -226,10 +226,10 @@ const Wrapper = styled.section`
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-3) var(--space-8);
-    min-height: 44px;
+    min-height: 4.4rem;
     background: var(--gradient-accent);
     color: var(--white);
-    border-radius: var(--borderRadius);
+    border-radius: var(--radius-lg);
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;

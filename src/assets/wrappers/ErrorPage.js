@@ -2,6 +2,7 @@ import styled from "styled-components";
 
 const Wrapper = styled.main`
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
   text-align: center;
@@ -10,12 +11,12 @@ const Wrapper = styled.main`
 
   img {
     width: 100%;
-    max-width: 400px;
+    max-width: 40rem;
     display: block;
     margin-bottom: var(--space-8);
   }
 
-  h3 {
+  h1 {
     margin-bottom: var(--space-2);
     font-size: var(--fs-xl);
     font-weight: 700;
@@ -26,11 +27,14 @@ const Wrapper = styled.main`
     margin-top: 0;
     margin-bottom: var(--space-6);
     color: var(--grey-500);
-    max-width: 500px;
+    max-width: 50rem;
     font-size: var(--fs-base);
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
     color: var(--primary-600);
     text-decoration: none;
     font-weight: 600;
@@ -46,10 +50,10 @@ const Wrapper = styled.main`
     padding: var(--space-8);
 
     img {
-      max-width: 500px;
+      max-width: 50rem;
     }
 
-    h3 {
+    h1 {
       font-size: var(--fs-2xl);
     }
   }

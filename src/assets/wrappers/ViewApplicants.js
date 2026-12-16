@@ -7,6 +7,7 @@ const Wrapper = styled.section`
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
+    min-height: 2.4rem;
     color: var(--primary-500);
     text-decoration: none;
     font-size: var(--fs-sm);
@@ -56,39 +57,10 @@ const Wrapper = styled.section`
     letter-spacing: var(--letterSpacing);
   }
 
-  .applicants-container {
+  .applicants-list {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
-  }
-
-  .filter-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-    margin-bottom: var(--space-6);
-
-    .tab-btn {
-      padding: var(--space-2) var(--space-4);
-      background: var(--grey-100);
-      color: var(--grey-600);
-      border: none;
-      border-radius: var(--borderRadius);
-      font-size: var(--fs-sm);
-      font-weight: 500;
-      cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
-
-      &:hover {
-        background: var(--grey-200);
-      }
-
-      &.active {
-        background: var(--primary-500);
-        color: var(--white);
-      }
-    }
   }
 
   @media (max-width: 575.98px) {

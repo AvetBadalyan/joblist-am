@@ -26,8 +26,8 @@ const Wrapper = styled.section`
   .pageBtn {
     background: var(--white);
     border: 2px solid var(--grey-200);
-    width: 44px;
-    height: 44px;
+    width: 4.4rem;
+    height: 4.4rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -68,7 +68,7 @@ const Wrapper = styled.section`
     cursor: pointer;
     transition: var(--transition);
     padding: var(--space-2) var(--space-4);
-    min-height: 44px;
+    min-height: 4.4rem;
     font-weight: 600;
     font-size: var(--fs-sm);
     color: var(--grey-600);

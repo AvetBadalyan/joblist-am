@@ -17,7 +17,7 @@ const Wrapper = styled.div`
   p {
     color: var(--grey-500);
     margin-bottom: var(--space-6);
-    max-width: 400px;
+    max-width: 40rem;
     margin-left: auto;
     margin-right: auto;
   }

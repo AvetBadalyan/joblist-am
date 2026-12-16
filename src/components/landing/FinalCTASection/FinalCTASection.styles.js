@@ -9,14 +9,14 @@ export const FinalCTAWrapper = styled.section`
     var(--primary-600) 60%,
     var(--primary-800) 100%
   );
-  padding-top: calc(var(--space-16) + 4rem);
+  padding-top: calc(var(--space-16) + var(--space-16));
   padding-bottom: var(--space-16);
   overflow: hidden;
   text-align: center;
   color: var(--white);
 
   @media (max-width: 767px) {
-    padding-top: calc(var(--space-16) + 3rem);
+    padding-top: calc(var(--space-16) + var(--space-12));
     padding-bottom: var(--space-16);
   }
 
@@ -61,7 +61,7 @@ export const CTAContent = styled.div`
   position: relative;
   z-index: 1;
   width: var(--fluid-width);
-  max-width: 680px;
+  max-width: 68rem;
   margin: 0 auto;
 
   /* Start invisible; animate in when section enters viewport */
@@ -73,18 +73,18 @@ export const CTAContent = styled.div`
 
   .cta-headline {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4.5vw, var(--fs-3xl));
+    font-size: clamp(var(--fs-2xl), 4.5vw, var(--fs-3xl));
     font-weight: 800;
-    line-height: 1.15;
+    line-height: var(--lh-tight);
     letter-spacing: -0.02em;
     color: var(--white);
     margin-bottom: var(--space-4);
   }
 
   .cta-subheadline {
-    font-size: clamp(var(--fs-md), 2.2vw, var(--fs-lg));
+    font-size: var(--fs-lg);
     font-weight: 400;
-    line-height: 1.6;
+    line-height: var(--lh-body);
     color: rgba(255, 255, 255, 0.82);
     margin-bottom: var(--space-12);
     max-width: 52ch;
@@ -105,10 +105,10 @@ const ctaBtnBase = `
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 4.4rem;
   padding: var(--space-3) var(--space-8);
-  border-radius: var(--radius-xl);
-  font-size: var(--fs-md);
+  border-radius: var(--radius-lg);
+  font-size: var(--fs-lg);
   font-weight: 600;
   line-height: 1;
   text-decoration: none;

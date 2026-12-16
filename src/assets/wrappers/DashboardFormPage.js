@@ -8,7 +8,7 @@ const Wrapper = styled.section`
   box-shadow: var(--shadow-card);
   border: 1px solid var(--grey-100);
 
-  h3 {
+  h1 {
     margin-top: 0;
     margin-bottom: var(--space-6);
     font-size: var(--fs-xl);
@@ -45,12 +45,12 @@ const Wrapper = styled.section`
 
   .field-error {
     color: var(--red-dark);
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     margin-top: var(--space-1);
     margin-bottom: 0;
   }
   .field-note {
-    font-size: var(--fs-xs);
+    font-size: var(--fs-sm);
     color: var(--grey-500);
     margin-top: var(--space-1);
     font-style: italic;
@@ -69,7 +69,7 @@ const Wrapper = styled.section`
 
   .form-center button {
     align-self: end;
-    height: 44px;
+    height: 4.4rem;
     margin-top: var(--space-4);
   }
 
@@ -81,8 +81,8 @@ const Wrapper = styled.section`
     margin-top: var(--space-4);
 
     button {
-      height: 44px;
-      min-height: 44px;
+      height: 4.4rem;
+      min-height: 4.4rem;
     }
   }
 
@@ -108,7 +108,7 @@ const Wrapper = styled.section`
   @media (min-width: 768px) {
     padding: var(--space-12);
 
-    h3 {
+    h1 {
       margin-bottom: var(--space-8);
     }
   }

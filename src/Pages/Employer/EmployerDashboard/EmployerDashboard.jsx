@@ -133,7 +133,7 @@ const EmployerDashboard = () => {
         <div className="dashboard-header">
           <div className="header-content">
             <div>
-              <h2 className="page-title">My Job Listings</h2>
+              <h1 className="page-title">My Job Listings</h1>
               <p className="subtitle">
                 Manage your posted jobs and view applicants
               </p>
@@ -154,7 +154,7 @@ const EmployerDashboard = () => {
         <div className="dashboard-header">
           <div className="header-content">
             <div>
-              <h2 className="page-title">My Job Listings</h2>
+              <h1 className="page-title">My Job Listings</h1>
               <p className="subtitle">
                 Manage your posted jobs and view applicants
               </p>
@@ -177,7 +177,7 @@ const EmployerDashboard = () => {
         <div className="dashboard-header">
           <div className="header-content">
             <div>
-              <h2 className="page-title">My Job Listings</h2>
+              <h1 className="page-title">My Job Listings</h1>
               <p className="subtitle">
                 Manage your posted jobs and view applicants
               </p>
@@ -203,7 +203,7 @@ const EmployerDashboard = () => {
       <div className="dashboard-header">
         <div className="header-content">
           <div>
-            <h2 className="page-title">My Job Listings</h2>
+            <h1 className="page-title">My Job Listings</h1>
             <p className="subtitle">
               Manage your posted jobs and view applicants
             </p>

@@ -134,7 +134,7 @@ const ViewApplicants = () => {
             <FaArrowLeft />
             Back to Dashboard
           </Link>
-          <h2 className="page-title">Applicants</h2>
+          <h1 className="page-title">Applicants</h1>
         </div>
         <div className="loading-container">
           <Loading center />
@@ -148,7 +148,7 @@ const ViewApplicants = () => {
     return (
       <Wrapper>
         <div>
-          <h2 className="page-title">Unable to Load Applicants</h2>
+          <h1 className="page-title">Unable to Load Applicants</h1>
           <p className="applicants-count">
             {jobError ||
               "Job not found or you don't have permission to view it."}
@@ -171,7 +171,7 @@ const ViewApplicants = () => {
             <FaArrowLeft />
             Back to Dashboard
           </Link>
-          <h2 className="page-title">Applicants for {jobDetails.title}</h2>
+          <h1 className="page-title">Applicants for {jobDetails.title}</h1>
           <div className="job-info">
             <span className="info-item">
               <FaMapMarkerAlt />
@@ -200,7 +200,7 @@ const ViewApplicants = () => {
           <FaArrowLeft />
           Back to Dashboard
         </Link>
-        <h2 className="page-title">Applicants for {jobDetails.title}</h2>
+        <h1 className="page-title">Applicants for {jobDetails.title}</h1>
         <div className="job-info">
           <span className="info-item">
             <FaMapMarkerAlt />
