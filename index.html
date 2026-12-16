@@ -92,25 +92,18 @@
       imagesrcset="%BASE_URL%logo-100.webp 100w, %BASE_URL%logo-200.webp 200w"
       imagesizes="(max-width: 768px) 100px, 200px"
     />
-    <!-- Preconnect only to the font-file origin (gstatic). The CSS origin
-         (googleapis) is already connected via the stylesheet preload below,
-         so a separate preconnect for it is redundant. -->
+    <!-- Preconnect to the font-file origin (gstatic) so the woff2 requests
+         start without a fresh DNS+TLS handshake. The CSS origin (googleapis)
+         is requested immediately by the stylesheet link below. -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Load fonts without blocking first paint: preload as a style, then
-         flip to a stylesheet once it arrives. The inline system-font stack
-         renders text immediately; display=swap swaps in the webfont on load. -->
+    <!-- Plain stylesheet link (the standard Google Fonts embed). An inline
+         onload swap is blocked by the CSP (script-src 'self'), so the fonts
+         never applied. display=swap keeps text visible with the fallback
+         stack until the webfont arrives. -->
     <link
-      rel="preload"
-      as="style"
+      rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      />
-    </noscript>
     <meta
       name="description"
       content="JobList.am - Armenia's two-sided job marketplace connecting talented professionals with top employers. Browse jobs, apply with ease, and track your applications."
