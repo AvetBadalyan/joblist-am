@@ -98,9 +98,8 @@ function checkJSONValid(filePath, description) {
 console.log('🔍 Validating Performance Optimizations...\n');
 
 // Check optimized logo files exist
-checkFile('src/assets/images/logo-100.webp', 'Logo 100w exists');
-checkFile('src/assets/images/logo-200.webp', 'Logo 200w exists');
-checkFile('src/assets/images/logo-500.webp', 'Logo 500w exists');
+checkFile('public/logo-100.webp', 'Logo 100w exists');
+checkFile('public/logo-200.webp', 'Logo 200w exists');
 
 // Check Logo component uses srcset
 checkFileContent(
@@ -123,12 +122,12 @@ checkFileContentAbsent(
 checkFileContent(
   'index.html',
   'fonts.googleapis.com',
-  'Google Fonts preconnect added'
+  'Google Fonts stylesheet linked'
 );
 checkFileContent(
   'index.html',
-  'dns-prefetch',
-  'DNS prefetch hints added'
+  'rel="preconnect" href="https://fonts.gstatic.com"',
+  'Font file origin preconnected'
 );
 
 // Check llms.txt has proper markdown links and valid job listings URL

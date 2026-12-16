@@ -23,7 +23,7 @@ export const HowItWorksWrapper = styled.section`
     display: inline-block;
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--primary-600);
     margin-bottom: var(--space-3);
@@ -34,7 +34,7 @@ export const HowItWorksWrapper = styled.section`
     font-family: var(--font-heading);
     font-weight: 800;
     color: var(--grey-900);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-tight);
     margin-bottom: var(--space-4);
   }
 
@@ -239,7 +239,7 @@ export const TrackWrapper = styled.div`
   }
 
   /* ── Responsive: tighter padding on small screens ── */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-6);
 
     .track-title {

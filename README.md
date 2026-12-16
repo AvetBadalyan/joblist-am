@@ -14,17 +14,17 @@ A full-stack two-sided job marketplace connecting talented professionals with to
 
 | Homepage                                     | Browse Jobs                                        |
 | -------------------------------------------- | -------------------------------------------------- |
-| ![Homepage](public/screenshots/homepage.png) | ![Browse Jobs](public/screenshots/jobs-browse.png) |
+| ![Homepage](public/screenshots/homepage.webp) | ![Browse Jobs](public/screenshots/jobs-browse.webp) |
 
 | Register                                     | Login                                  |
 | -------------------------------------------- | -------------------------------------- |
-| ![Register](public/screenshots/register.png) | ![Login](public/screenshots/login.png) |
+| ![Register](public/screenshots/register.webp) | ![Login](public/screenshots/login.webp) |
 
 ### Mobile
 
 | Mobile Home                                            | Mobile Jobs                                        |
 | ------------------------------------------------------ | -------------------------------------------------- |
-| ![Mobile Homepage](public/screenshots/mobile-home.png) | ![Mobile Jobs](public/screenshots/mobile-jobs.png) |
+| ![Mobile Homepage](public/screenshots/mobile-home.webp) | ![Mobile Jobs](public/screenshots/mobile-jobs.webp) |
 
 > See the full app at [joblist-am.vercel.app](https://joblist-am.vercel.app)
 

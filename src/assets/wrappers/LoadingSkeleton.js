@@ -11,18 +11,6 @@ export const SkeletonBase = styled.div`
   border-radius: var(--radius-lg);
 `;
 
-export const SkeletonLine = styled(SkeletonBase)`
-  height: ${(props) => props.height || "1.6rem"};
-  width: ${(props) => props.width || "100%"};
-  margin-bottom: ${(props) => props.mb || "0"};
-`;
-
-export const SkeletonCircle = styled(SkeletonBase)`
-  width: ${(props) => props.size || "5rem"};
-  height: ${(props) => props.size || "5rem"};
-  border-radius: var(--radius-full);
-`;
-
 export const JobCardSkeletonWrapper = styled.div`
   background: var(--white);
   border-radius: var(--radius-lg);
@@ -37,14 +25,54 @@ export const JobCardSkeletonWrapper = styled.div`
     margin-bottom: var(--space-4);
   }
 
-  .skeleton-info {
-    flex: 1;
+  /* Placeholder sizes mirror JobCard: 4.8rem icon, title/company lines,
+     meta pills and the footer row. */
+  .skeleton-icon {
+    width: 4.8rem;
+    height: 4.8rem;
+    flex-shrink: 0;
   }
 
-  .skeleton-details {
+  .skeleton-title-group {
+    flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: var(--space-2);
+  }
+
+  .skeleton-title {
+    height: 1.6rem;
+    width: 70%;
+  }
+
+  .skeleton-subtitle {
+    height: 1.2rem;
+    width: 45%;
+  }
+
+  .skeleton-info-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+  }
+
+  .skeleton-info-item,
+  .skeleton-badge {
+    height: 2.8rem;
+    width: 8rem;
+    border-radius: var(--radius-full);
+  }
+
+  .skeleton-footer {
+    display: flex;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--grey-100);
+  }
+
+  .skeleton-btn {
+    height: 1.4rem;
+    width: 10rem;
   }
 `;
 
@@ -65,7 +93,7 @@ export const StatCardSkeletonWrapper = styled.div`
     height: 4.8rem;
   }
 
-  .skeleton-icon {
+  .skeleton-stat-icon {
     width: 6rem;
     height: 6rem;
     border-radius: var(--radius-lg);
@@ -77,5 +105,3 @@ export const StatCardSkeletonWrapper = styled.div`
     margin-top: var(--space-4);
   }
 `;
-
-export const StatSkeletonWrapper = StatCardSkeletonWrapper;

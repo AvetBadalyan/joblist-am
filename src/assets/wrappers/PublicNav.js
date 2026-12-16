@@ -79,7 +79,7 @@ const Wrapper = styled.nav`
   .nav-scrim {
     position: fixed;
     inset: var(--nav-height) 0 0;
-    background: rgba(15, 23, 42, 0.45);
+    background: var(--overlay);
     border: none;
     cursor: pointer;
     z-index: var(--z-scrim);
@@ -197,8 +197,9 @@ const Wrapper = styled.nav`
     }
   }
 
-  /* Desktop (>=576px): show inline links, hide the toggle and scrim */
-  @media (min-width: 576px) {
+  /* Desktop (>=1024px): show inline links, hide the toggle and scrim.
+     Below this the candidate link set does not fit on one line. */
+  @media (min-width: 1024px) {
     .menu-toggle,
     .nav-scrim {
       display: none;
@@ -214,6 +215,7 @@ const Wrapper = styled.nav`
       background: transparent;
       box-shadow: none;
       border-top: none;
+      white-space: nowrap;
     }
 
     .user-btn {

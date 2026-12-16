@@ -12,6 +12,7 @@ import {
   updateApplicationStatus,
 } from "../../../features/employerJobs/employerJobsSlice";
 import { loadSupabase } from "../../../utils/loadSupabase";
+import { formatLabel } from "../../../utils/format";
 
 /**
  * ViewApplicants Component
@@ -112,19 +113,6 @@ const ViewApplicants = () => {
     }
   };
 
-  /**
-   * Format job type for display
-   * @param {string} jobType - The job type value
-   * @returns {string} Formatted job type
-   */
-  const formatJobType = (jobType) => {
-    if (!jobType) return "";
-    return jobType
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  };
-
   // Render loading state
   if (jobLoading || applicantsLoading) {
     return (
@@ -179,7 +167,7 @@ const ViewApplicants = () => {
             </span>
             <span className="info-item">
               <FaBriefcase />
-              {formatJobType(jobDetails.job_type)}
+              {formatLabel(jobDetails.job_type)}
             </span>
           </div>
         </div>
@@ -208,7 +196,7 @@ const ViewApplicants = () => {
           </span>
           <span className="info-item">
             <FaBriefcase />
-            {formatJobType(jobDetails.job_type)}
+            {formatLabel(jobDetails.job_type)}
           </span>
         </div>
       </div>

@@ -48,6 +48,7 @@ const Wrapper = styled.article`
 
     h2 {
       margin: 0 0 var(--space-1) 0;
+      font-family: var(--font-body);
       font-size: var(--fs-base);
       letter-spacing: 0;
       color: var(--grey-900);

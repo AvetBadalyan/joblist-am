@@ -10,7 +10,9 @@ const fs = require('fs');
 const path = require('path');
 
 const LOGO_PATH = path.join(__dirname, '../src/assets/images/logo.webp');
-const OUTPUT_DIR = path.join(__dirname, '../src/assets/images');
+// Output goes to public/ - these are the files the Logo component and the
+// index.html preload actually serve.
+const OUTPUT_DIR = path.join(__dirname, '../public');
 
 // Ensure output directory exists
 if (!fs.existsSync(OUTPUT_DIR)) {
@@ -25,7 +27,6 @@ async function optimizeImages() {
     const sizes = [
       { width: 100, name: 'logo-100.webp', quality: 85 },
       { width: 200, name: 'logo-200.webp', quality: 85 },
-      { width: 500, name: 'logo-500.webp', quality: 80 },
     ];
 
     for (const size of sizes) {

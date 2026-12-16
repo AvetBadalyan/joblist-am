@@ -22,7 +22,7 @@ export const TestimonialWrapper = styled.section`
     display: inline-block;
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--primary-700);
     margin-bottom: var(--space-3);
@@ -138,14 +138,14 @@ export const TestimonialWrapper = styled.section`
   /* ── Responsive breakpoints ── */
 
   /* Tablet: show carousel, keep desktop grid hidden */
-  @media (max-width: 1023px) {
+  @media (max-width: 1023.98px) {
     .testimonial-carousel-wrapper {
       display: block;
     }
   }
 
   /* Mobile */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-16) 0;
 
     .section-title {
@@ -167,7 +167,7 @@ export const TestimonialGrid = styled.div`
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-6);
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1023.98px) {
     /* Tablet and mobile: hide grid in favour of the carousel */
     display: none;
   }
@@ -249,13 +249,13 @@ export const TestimonialCardWrapper = styled.article`
   .author-role {
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--primary-500);
     margin: 0;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-6);
   }
 `;
@@ -272,6 +272,6 @@ export const AvatarCircle = styled.div`
   font-size: var(--fs-sm);
   font-weight: 700;
   color: var(--white);
-  letter-spacing: 0.02em;
+  letter-spacing: var(--tracking-wide);
   user-select: none;
 `;

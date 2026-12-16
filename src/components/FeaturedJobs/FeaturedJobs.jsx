@@ -146,7 +146,7 @@ const Wrapper = styled.section`
     display: inline-block;
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--primary-500);
     margin-bottom: var(--space-3);
@@ -255,7 +255,7 @@ const Wrapper = styled.section`
   }
 
   /* ── Responsive ── */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-16) 0;
 
     .section-title {

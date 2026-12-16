@@ -11,9 +11,10 @@ export const LogoStripWrapper = styled.section`
   }
 
   .logo-strip-heading {
+    font-family: var(--font-body);
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--grey-600);
     /* Reset h2 margins so the element-type change doesn't shift layout */
@@ -61,7 +62,7 @@ export const LogoStripWrapper = styled.section`
       animation-play-state: paused;
     }
 
-    @media (max-width: 767px) {
+    @media (max-width: 767.98px) {
       animation-duration: var(--duration-scroll-mobile);
     }
   }
@@ -94,7 +95,7 @@ export const LogoItem = styled.div`
     font-weight: 700;
     font-size: var(--fs-sm);
     color: var(--grey-700);
-    letter-spacing: -0.01em;
+    letter-spacing: var(--letterSpacing);
   }
 
   &:hover {
@@ -103,7 +104,7 @@ export const LogoItem = styled.div`
     box-shadow: var(--shadow-2);
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     min-width: 12rem;
     height: 5rem;
   }

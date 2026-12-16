@@ -1,3 +1,5 @@
+import { formatLabel } from "../../utils/format";
+
 const FormRowSelect = ({ labelText, name, value, handleChange, list }) => {
   return (
     <div className="form-row">
@@ -14,7 +16,7 @@ const FormRowSelect = ({ labelText, name, value, handleChange, list }) => {
         {list.map((itemValue) => {
           return (
             <option key={itemValue} value={itemValue}>
-              {itemValue}
+              {formatLabel(itemValue)}
             </option>
           );
         })}

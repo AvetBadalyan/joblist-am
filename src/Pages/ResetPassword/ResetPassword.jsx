@@ -58,14 +58,14 @@ function ResetPassword() {
         <FormRow
           type="password"
           name="password"
-          labelText="New password"
+          labelText="New Password"
           value={password}
           handleChange={(e) => setPassword(e.target.value)}
         />
         <FormRow
           type="password"
           name="confirm"
-          labelText="Confirm new password"
+          labelText="Confirm New Password"
           value={confirm}
           handleChange={(e) => setConfirm(e.target.value)}
         />

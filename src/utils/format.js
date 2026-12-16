@@ -19,3 +19,14 @@ export const formatSalary = (salaryMin, salaryMax) => {
   if (salaryMin) return `From ${amd.format(salaryMin)}`;
   return `Up to ${amd.format(salaryMax)}`;
 };
+
+/**
+ * Turn a slug-style value into a display label, e.g. "full-time" -> "Full Time".
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
+export const formatLabel = (value) =>
+  (value || "")
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");

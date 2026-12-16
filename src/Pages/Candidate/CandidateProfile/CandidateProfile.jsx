@@ -96,6 +96,7 @@ const CandidateProfile = () => {
             <FormRow
               type="text"
               name="name"
+              labelText="Name *"
               value={userData.name}
               handleChange={handleChange}
             />
@@ -126,6 +127,7 @@ const CandidateProfile = () => {
             <FormRow
               type="text"
               name="location"
+              labelText="Location"
               value={userData.location}
               handleChange={handleChange}
             />
@@ -135,7 +137,7 @@ const CandidateProfile = () => {
           <div>
             <FormRowTextArea
               name="skills"
-              labelText="skills (comma separated)"
+              labelText="Skills (comma separated)"
               value={userData.skills}
               handleChange={handleChange}
             />
@@ -146,7 +148,7 @@ const CandidateProfile = () => {
             <FormRow
               type="url"
               name="resume_url"
-              labelText="resume URL"
+              labelText="Resume URL"
               value={userData.resume_url}
               handleChange={handleChange}
             />

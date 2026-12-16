@@ -33,7 +33,7 @@ export const HeroWrapper = styled.section`
     font-family: var(--font-heading);
     font-weight: 800;
     line-height: 1.1;
-    letter-spacing: -0.03em;
+    letter-spacing: var(--tracking-tight);
     color: var(--grey-900);
     margin-bottom: var(--space-6);
   }
@@ -250,7 +250,7 @@ export const HeroWrapper = styled.section`
   }
 
   /* ── Mobile layout ── */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     min-height: 100svh; /* full viewport on small screens */
 
     .hero-container {
@@ -267,7 +267,7 @@ export const HeroWrapper = styled.section`
   }
 
   /* ── Tablet ── */
-  @media (min-width: 768px) and (max-width: 1023px) {
+  @media (min-width: 768px) and (max-width: 1023.98px) {
     .hero-content {
       max-width: 60rem;
     }

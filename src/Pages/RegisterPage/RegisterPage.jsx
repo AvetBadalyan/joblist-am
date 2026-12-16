@@ -217,6 +217,7 @@ function Register() {
           <FormRow
             type="text"
             name="name"
+            labelText="Name"
             value={values.name}
             handleChange={handleChange}
           />
@@ -226,6 +227,7 @@ function Register() {
         <FormRow
           type="email"
           name="email"
+          labelText="Email"
           value={values.email}
           handleChange={handleChange}
           onBlur={handleEmailBlur}
@@ -240,6 +242,7 @@ function Register() {
         <FormRow
           type="password"
           name="password"
+          labelText="Password"
           value={values.password}
           handleChange={handleChange}
         />

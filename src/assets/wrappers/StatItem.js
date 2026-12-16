@@ -32,6 +32,8 @@ const Wrapper = styled.article`
 
   .title {
     margin: 0;
+    /* Label-sized text reads better in the body face */
+    font-family: var(--font-body);
     text-transform: capitalize;
     letter-spacing: var(--letterSpacing);
     text-align: left;

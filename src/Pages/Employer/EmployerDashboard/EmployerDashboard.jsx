@@ -16,6 +16,7 @@ import EmptyState from "../../../components/EmptyState/EmptyState";
 import Loading from "../../../components/Loading/Loading";
 import { getEmployerJobs } from "../../../features/employerJobs/employerJobsSlice";
 import { deleteJob } from "../../../features/jobSlice/jobSlice";
+import { formatLabel } from "../../../utils/format";
 
 /**
  * EmployerDashboard Component
@@ -64,18 +65,6 @@ const EmployerDashboard = () => {
       day: "numeric",
       year: "numeric",
     });
-  };
-
-  /**
-   * Format job type for display
-   * @param {string} jobType - The job type value
-   * @returns {string} Formatted job type
-   */
-  const formatJobType = (jobType) => {
-    return jobType
-      .split("-")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
   };
 
   /**
@@ -243,7 +232,7 @@ const EmployerDashboard = () => {
               </div>
               <div className="detail-item">
                 <FaBriefcase />
-                <span>{formatJobType(job.job_type)}</span>
+                <span>{formatLabel(job.job_type)}</span>
               </div>
               <div className="detail-item">
                 <FaCalendarAlt />

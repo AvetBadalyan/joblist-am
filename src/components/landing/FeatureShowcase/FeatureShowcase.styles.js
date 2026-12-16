@@ -22,7 +22,7 @@ export const FeatureWrapper = styled.section`
     display: inline-block;
     font-size: var(--fs-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
     color: var(--primary-700);
     margin-bottom: var(--space-3);
@@ -88,14 +88,14 @@ export const FeatureWrapper = styled.section`
   }
 
   /* Tablet */
-  @media (max-width: 1023px) {
+  @media (max-width: 1023.98px) {
     .feature-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   /* Mobile */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-16) 0;
 
     .section-title {
@@ -174,7 +174,7 @@ export const FeatureCardWrapper = styled.article`
     }
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-6);
   }
 `;

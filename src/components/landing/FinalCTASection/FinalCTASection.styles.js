@@ -15,7 +15,7 @@ export const FinalCTAWrapper = styled.section`
   text-align: center;
   color: var(--white);
 
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding-top: calc(var(--space-16) + var(--space-12));
     padding-bottom: var(--space-16);
   }
@@ -76,7 +76,7 @@ export const CTAContent = styled.div`
     font-size: clamp(var(--fs-2xl), 4.5vw, var(--fs-3xl));
     font-weight: 800;
     line-height: var(--lh-tight);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-tight);
     color: var(--white);
     margin-bottom: var(--space-4);
   }

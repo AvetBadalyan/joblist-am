@@ -33,7 +33,7 @@ export const StatsContainer = styled.div`
   gap: var(--space-6);
 
   /* Mobile: 2-column grid (last item centres itself via auto margins) */
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     grid-template-columns: repeat(2, 1fr);
 
     /* Centre the third item when it sits alone on the second row */
@@ -101,11 +101,11 @@ export const StatItem = styled.article`
     font-weight: 600;
     color: var(--grey-300);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-eyebrow);
     margin: 0;
   }
 
-  @media (max-width: 767px) {
+  @media (max-width: 767.98px) {
     padding: var(--space-6) var(--space-4);
 
     .stat-icon {
