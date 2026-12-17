@@ -10,9 +10,9 @@ import { createClient } from "@supabase/supabase-js";
  * monitor pinging it keeps the database active.
  *
  * It reuses the project's existing env vars. The anon key is the same key the
- * browser already uses (it is not a secret), and the `profiles` table grants
- * SELECT to the anon role with an RLS policy of USING (true), so no elevated
- * credentials are needed. Nothing is ever written.
+ * browser already uses (it is not a secret). It reads `jobs`, which the anon
+ * role may SELECT (open jobs only, see db/006_security_hardening.sql), so no
+ * elevated credentials are needed. Nothing is ever written.
  *
  * 200 { ok: true }         on success
  * 500 { ok: false, error } if the query fails
@@ -36,7 +36,7 @@ export default async function handler(_req, res) {
     // Cheapest possible real read: one column, one row. HEAD + count avoids
     // transferring row data while still executing a query against Postgres.
     const { error } = await supabase
-      .from("profiles")
+      .from("jobs")
       .select("id", { head: true, count: "exact" })
       .limit(1);
 
