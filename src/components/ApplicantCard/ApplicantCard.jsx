@@ -1,7 +1,6 @@
 import { useState } from "react";
 import {
   FaCalendarAlt,
-  FaEnvelope,
   FaExternalLinkAlt,
   FaFileAlt,
   FaTimes,
@@ -112,10 +111,6 @@ const ApplicantCard = ({ application, onStatusChange, isUpdating = false }) => {
           <div className="meta-item">
             <FaCalendarAlt />
             <span className="text">Applied {formatDate(applied_at)}</span>
-          </div>
-          <div className="meta-item">
-            <FaEnvelope />
-            <span className="text">{candidate_email}</span>
           </div>
         </div>
 
