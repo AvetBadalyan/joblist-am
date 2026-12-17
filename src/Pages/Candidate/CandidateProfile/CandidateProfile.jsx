@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Wrapper from "../../../assets/wrappers/DashboardFormPage";
 import FormRow from "../../../components/FormRow/FormRow";
@@ -19,12 +19,12 @@ import { updateUser } from "../../../features/user/userSlice";
  * - Loading state during save
  *
  */
-const CandidateProfile = () => {
+const CandidateProfileForm = () => {
   const { isLoading, user } = useSelector((store) => store.user);
   const dispatch = useDispatch();
 
-  // Seed the form from the current user, then keep it in sync if the store's
-  // user changes (e.g. profile refetch by the auth listener).
+  // Seed the form from the current user. The wrapper below remounts this
+  // form when the saved profile changes, so no sync effect is needed.
   const [userData, setUserData] = useState({
     name: user?.name || "",
     email: user?.email || "",
@@ -33,15 +33,6 @@ const CandidateProfile = () => {
     resume_url: user?.resume_url || "",
   });
 
-  useEffect(() => {
-    setUserData({
-      name: user?.name || "",
-      email: user?.email || "",
-      location: user?.location || "",
-      skills: user?.skills || "",
-      resume_url: user?.resume_url || "",
-    });
-  }, [user]);
 
   // Track field-level validation errors
   const [fieldErrors, setFieldErrors] = useState({});
@@ -162,6 +153,13 @@ const CandidateProfile = () => {
       </form>
     </Wrapper>
   );
+};
+
+// Remount the form whenever the saved profile changes (e.g. after a save or
+// a profile refetch), so its fields re-initialise from the store.
+const CandidateProfile = () => {
+  const updatedAt = useSelector((store) => store.user.user?.updated_at);
+  return <CandidateProfileForm key={updatedAt} />;
 };
 
 export default CandidateProfile;

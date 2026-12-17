@@ -100,7 +100,7 @@ const EmployerDashboard = () => {
       await dispatch(deleteJob(deleteModal.jobId)).unwrap();
       // Refresh the jobs list after successful deletion
       dispatch(getEmployerJobs());
-    } catch (error) {
+    } catch {
       // Error is handled by the thunk with toast notification
     } finally {
       setIsDeleting(false);

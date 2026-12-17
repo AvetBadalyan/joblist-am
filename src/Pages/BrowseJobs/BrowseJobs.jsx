@@ -54,12 +54,11 @@ const BrowseJobs = () => {
   const savedJobIdsSet = useMemo(() => new Set(savedJobIds), [savedJobIds]);
 
   useEffect(() => {
-    if (!search) {
-      setDebouncedSearch("");
-      return undefined;
-    }
-
-    const timeoutId = setTimeout(() => setDebouncedSearch(search), 300);
+    // Clearing the search applies at once; typing is debounced
+    const timeoutId = setTimeout(
+      () => setDebouncedSearch(search),
+      search ? 300 : 0,
+    );
     return () => clearTimeout(timeoutId);
   }, [search]);
 

@@ -249,7 +249,7 @@ export const clearStoreThunk = async (message, thunkAPI) => {
     thunkAPI.dispatch(clearPublicJobsState());
 
     return Promise.resolve();
-  } catch (error) {
+  } catch {
     return Promise.reject();
   }
 };

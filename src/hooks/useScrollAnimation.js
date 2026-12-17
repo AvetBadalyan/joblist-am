@@ -70,11 +70,7 @@ function useScrollAnimation({
   useEffect(() => {
     // If reduced motion is enabled while the page is open, reveal content
     // immediately rather than leaving previously-observed elements hidden.
-    if (noObserver) {
-      setIsVisible(true);
-      setHasAnimated(true);
-      return;
-    }
+    if (noObserver) return;
 
     const element = ref.current;
     if (!element) return;
@@ -89,7 +85,11 @@ function useScrollAnimation({
     return () => observer.disconnect();
   }, [noObserver, handleIntersection]);
 
-  return { ref, isVisible, hasAnimated };
+  return {
+    ref,
+    isVisible: noObserver || isVisible,
+    hasAnimated: noObserver || hasAnimated,
+  };
 }
 
 export default useScrollAnimation;

@@ -47,7 +47,7 @@ const CandidateDashboard = () => {
     };
 
     applications.forEach((app) => {
-      if (counts.hasOwnProperty(app.status)) {
+      if (Object.hasOwn(counts, app.status)) {
         counts[app.status]++;
       }
     });

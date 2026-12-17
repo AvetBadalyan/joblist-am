@@ -79,9 +79,6 @@ const employerJobsSlice = createSlice({
         toast.error(payload || "Failed to load applicants");
       })
       // updateApplicationStatus cases
-      .addCase(updateApplicationStatus.pending, (state) => {
-        // No loading state change - keep UI responsive
-      })
       .addCase(updateApplicationStatus.fulfilled, (state, { payload }) => {
         // Update the application status in currentJobApplicants
         const { applicationId, status } = payload;

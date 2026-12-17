@@ -96,9 +96,6 @@ const savedJobsSlice = createSlice({
         toast.error(payload);
       })
       // saveJob
-      .addCase(saveJob.pending, (state) => {
-        // Don't set isLoading to avoid UI flicker - optimistic update handles UI
-      })
       .addCase(saveJob.fulfilled, (state, { payload }) => {
         // Add to savedJobIds if not already present (backup in case optimistic update missed)
         if (!state.savedJobIds.includes(payload.jobId)) {
@@ -117,9 +114,6 @@ const savedJobsSlice = createSlice({
         toast.error(payload || "Failed to save job");
       })
       // unsaveJob
-      .addCase(unsaveJob.pending, (state) => {
-        // Don't set isLoading to avoid UI flicker - optimistic update handles UI
-      })
       .addCase(unsaveJob.fulfilled, (state, { payload }) => {
         // Ensure job is removed (backup in case optimistic update missed)
         state.savedJobIds = state.savedJobIds.filter(
@@ -139,9 +133,6 @@ const savedJobsSlice = createSlice({
         toast.error(payload || "Failed to remove saved job");
       })
       // getSavedJobIds
-      .addCase(getSavedJobIds.pending, (state) => {
-        // Light operation, no loading state needed
-      })
       .addCase(getSavedJobIds.fulfilled, (state, { payload }) => {
         state.savedJobIds = payload.savedJobIds;
       })

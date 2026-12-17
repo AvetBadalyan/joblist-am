@@ -39,10 +39,8 @@ function useStatsCounter({ end, duration = 2000, startOnVisible = true }) {
     if (hasStarted.current) return;
     hasStarted.current = true;
 
-    if (prefersReducedMotion) {
-      setCount(end);
-      return;
-    }
+    // Reduced motion: the final value is returned directly below
+    if (prefersReducedMotion) return;
 
     const startTime = performance.now();
 
@@ -107,7 +105,7 @@ function useStatsCounter({ end, duration = 2000, startOnVisible = true }) {
     };
   }, []);
 
-  return { ref, count };
+  return { ref, count: prefersReducedMotion ? end : count };
 }
 
 export default useStatsCounter;

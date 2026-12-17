@@ -90,11 +90,7 @@ const applicationsSlice = createSlice({
         state.isError = true;
         toast.error(payload);
       })
-
       // Check Applied Jobs (for initializing applied state on page load)
-      .addCase(checkAppliedJobs.pending, (state) => {
-        // Silent loading - don't show global loading state
-      })
       .addCase(checkAppliedJobs.fulfilled, (state, { payload }) => {
         state.appliedJobIds = payload.appliedJobIds;
       })
