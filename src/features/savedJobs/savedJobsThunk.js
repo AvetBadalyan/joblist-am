@@ -6,6 +6,7 @@
  *
  */
 
+import { handleSupabaseError } from "../../utils/errorHandler";
 import { mapSavedJobFromDB } from "../../utils/mappers";
 import { loadSupabase } from "../../utils/loadSupabase";
 
@@ -127,8 +128,7 @@ export const saveJobThunk = async (jobId, thunkAPI) => {
       if (error.code === "23505") {
         return thunkAPI.rejectWithValue("You have already saved this job");
       }
-      console.error("Error saving job:", error);
-      return thunkAPI.rejectWithValue("Failed to save job");
+      return handleSupabaseError(error, thunkAPI);
     }
 
     const savedJob = mapSavedJobFromDB(data);
@@ -164,8 +164,7 @@ export const unsaveJobThunk = async (jobId, thunkAPI) => {
       .eq("candidate_id", user.id);
 
     if (error) {
-      console.error("Error unsaving job:", error);
-      return thunkAPI.rejectWithValue("Failed to remove saved job");
+      return handleSupabaseError(error, thunkAPI);
     }
 
     return { jobId };

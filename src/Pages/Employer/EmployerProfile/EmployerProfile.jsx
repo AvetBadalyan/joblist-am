@@ -103,7 +103,7 @@ const EmployerProfileForm = () => {
           <div>
             <div className="form-row">
               <label htmlFor="email" className="form-label">
-                email
+                Email
               </label>
               <input
                 id="email"

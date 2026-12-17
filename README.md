@@ -6,6 +6,8 @@ A full-stack two-sided job marketplace connecting talented professionals with to
 
 **Live Demo:** [joblist-am.vercel.app](https://joblist-am.vercel.app) | **GitHub:** [github.com/AvetBadalyan/joblist-am](https://github.com/AvetBadalyan/joblist-am)
 
+Try it without signing up: on the login page, click **Demo candidate** or **Demo employer**. Demo accounts are read-only (the database rejects their writes); create a free account to post jobs or apply.
+
 ---
 
 ## Screenshots
@@ -111,8 +113,9 @@ In Supabase SQL Editor, run migrations in order:
 2. `db/002_jobs.sql`
 3. `db/003_applications.sql`
 4. `db/004_saved_jobs.sql`
+5. `db/006_security_hardening.sql`
 
-To load demo data (optional), first create the 5 demo users in **Authentication → Users**, then run `db/005_seed.sql`. See [`db/README.md`](db/README.md) for the exact emails and steps.
+To load demo data (optional), first create the 5 demo users in **Authentication → Users**, then run `db/005_seed.sql` and `db/007_demo_accounts.sql` (makes them read-only demo logins). See [`db/README.md`](db/README.md) for the exact emails and steps.
 
 ### 4. Start development server
 

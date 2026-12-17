@@ -178,6 +178,36 @@ const Wrapper = styled.section`
   }
 
   /* "Forgot password?" link under the password field (login mode) */
+  /* One-click read-only demo logins (login mode only) */
+  .demo-login {
+    margin-top: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--grey-100);
+
+    p {
+      margin-top: 0;
+      font-size: var(--fs-sm);
+    }
+  }
+
+  .demo-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .demo-btn {
+    margin-top: 0;
+    background: var(--primary-50);
+    color: var(--primary-700);
+    box-shadow: none;
+
+    &:hover:not(:disabled) {
+      background: var(--primary-100);
+    }
+  }
+
   .forgot-password-row {
     display: flex;
     justify-content: flex-end;

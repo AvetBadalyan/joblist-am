@@ -20,23 +20,24 @@ This directory contains SQL migration files for setting up the Supabase database
 
 ## Migration Files
 
-| File                         | Description                                                  | Requirements |
-| ---------------------------- | ------------------------------------------------------------ | ------------ |
-| `001_profiles.sql`           | Creates profiles table with role support                     | Req 19.1     |
-| `002_jobs.sql`               | Creates jobs table for job listings                          | Req 19.2     |
-| `003_applications.sql`       | Creates applications table                                   | Req 19.3     |
-| `004_saved_jobs.sql`         | Creates saved_jobs table                                     | Req 19.4     |
-| `005_seed.sql`               | Seed data for testing (see note below)                       | Req 20       |
-| `006_security_hardening.sql` | Restricts profile access and write permissions across tables | Security     |
+| File                         | Description                                                         | Requirements |
+| ---------------------------- | ------------------------------------------------------------------- | ------------ |
+| `001_profiles.sql`           | Creates profiles table with role support                            | Req 19.1     |
+| `002_jobs.sql`               | Creates jobs table for job listings                                 | Req 19.2     |
+| `003_applications.sql`       | Creates applications table                                          | Req 19.3     |
+| `004_saved_jobs.sql`         | Creates saved_jobs table                                            | Req 19.4     |
+| `005_seed.sql`               | Seed data for testing (see note below)                              | Req 20       |
+| `006_security_hardening.sql` | Restricts profile access and write permissions across tables        | Security     |
+| `007_demo_accounts.sql`      | Makes the seed accounts read-only demo logins (writes are rejected) | Demo         |
 
 ### Seeding (005_seed.sql)
 
 The seed links profiles to real Supabase Auth users, so run it in two steps:
 
 1. In **Authentication > Users**, create these 5 users (Add user > Create new user, with "Auto Confirm User" enabled):
-   - Employers: `hr@picsart.com`, `careers@teamviewer.am`, `jobs@servicetitan.com`
+   - Employers: `employer1@example.com`, `employer2@example.com`, `employer3@example.com`
    - Candidates: `armen@example.com`, `anna@example.com`
-   - Password for all: `TestPassword123!`
+   - Password for all: `TestPassword123!` (safe to publish: after `007_demo_accounts.sql` these accounts are read-only)
 2. Run `005_seed.sql` in the SQL Editor. It resolves each user's UUID by email automatically (no manual UUID editing) and inserts profiles, 15 jobs, 7 applications, and 5 saved jobs. The script is safe to re-run and will raise a clear error if any user is missing.
 
 ## Rollback

@@ -7,9 +7,9 @@
 --          (Add user > Create new user, "Auto Confirm User" ON):
 --
 --   EMPLOYERS
---     hr@picsart.com          / TestPassword123!
---     careers@teamviewer.am   / TestPassword123!
---     jobs@servicetitan.com   / TestPassword123!
+--     employer1@example.com          / TestPassword123!
+--     employer2@example.com   / TestPassword123!
+--     employer3@example.com   / TestPassword123!
 --
 --   CANDIDATES
 --     armen@example.com       / TestPassword123!
@@ -35,9 +35,9 @@ DECLARE
   cand_anna        UUID;
 BEGIN
   -- ----- Resolve auth user ids by email -----
-  SELECT id INTO emp_picsart      FROM auth.users WHERE email = 'hr@picsart.com';
-  SELECT id INTO emp_teamviewer   FROM auth.users WHERE email = 'careers@teamviewer.am';
-  SELECT id INTO emp_servicetitan FROM auth.users WHERE email = 'jobs@servicetitan.com';
+  SELECT id INTO emp_picsart      FROM auth.users WHERE email = 'employer1@example.com';
+  SELECT id INTO emp_teamviewer   FROM auth.users WHERE email = 'employer2@example.com';
+  SELECT id INTO emp_servicetitan FROM auth.users WHERE email = 'employer3@example.com';
   SELECT id INTO cand_armen       FROM auth.users WHERE email = 'armen@example.com';
   SELECT id INTO cand_anna        FROM auth.users WHERE email = 'anna@example.com';
 
@@ -50,13 +50,13 @@ BEGIN
   -- PROFILES
   -- ========================================================================
   INSERT INTO profiles (id, email, name, role, company_name, company_description, company_logo_url, location) VALUES
-    (emp_picsart, 'hr@picsart.com', 'Picsart HR Team', 'employer', 'Picsart',
+    (emp_picsart, 'employer1@example.com', 'Picsart HR Team', 'employer', 'Picsart',
      'Picsart is a creative platform and social editing app with a community of over 150 million monthly active users. Based in Yerevan, Armenia, with offices around the world.',
      'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Picsart_logo.svg/512px-Picsart_logo.svg.png', 'Yerevan'),
-    (emp_teamviewer, 'careers@teamviewer.am', 'TeamViewer Armenia Careers', 'employer', 'TeamViewer Armenia',
+    (emp_teamviewer, 'employer2@example.com', 'TeamViewer Armenia Careers', 'employer', 'TeamViewer Armenia',
      'TeamViewer provides a connectivity platform to remotely access, control, manage, monitor, and repair devices of any kind. TeamViewer Armenia is a key development hub.',
      'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/TeamViewer_logo.svg/512px-TeamViewer_logo.svg.png', 'Yerevan'),
-    (emp_servicetitan, 'jobs@servicetitan.com', 'ServiceTitan Talent Team', 'employer', 'ServiceTitan',
+    (emp_servicetitan, 'employer3@example.com', 'ServiceTitan Talent Team', 'employer', 'ServiceTitan',
      'ServiceTitan is a software platform built to power trades businesses. Founded by Armenian-Americans, with a major presence in Yerevan.',
      'https://www.servicetitan.com/hubfs/ServiceTitan-Logo.svg', 'Yerevan')
   ON CONFLICT (id) DO UPDATE SET

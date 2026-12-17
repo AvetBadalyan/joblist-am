@@ -10,6 +10,14 @@ import { loginUser, registerUser } from "../../features/user/userSlice";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// Public demo logins. They are read-only: the database rejects every write
+// they attempt (db/007_demo_accounts.sql), so sharing the password is safe.
+const DEMO_ACCOUNTS = {
+  candidate: "armen@example.com",
+  employer: "employer1@example.com",
+};
+const DEMO_PASSWORD = "TestPassword123!";
+
 const initialState = {
   name: "",
   email: "",
@@ -154,6 +162,16 @@ function Register() {
           result.payload || "Registration failed. Please try again.",
         );
       }
+    }
+  };
+
+  const loginAsDemo = async (role) => {
+    setAuthError("");
+    const result = await dispatch(
+      loginUser({ email: DEMO_ACCOUNTS[role], password: DEMO_PASSWORD }),
+    );
+    if (loginUser.rejected.match(result)) {
+      setAuthError(result.payload || "Demo login failed. Please try again.");
     }
   };
 
@@ -361,6 +379,29 @@ function Register() {
             {values.isMember ? "Register" : "Login"}
           </button>
         </p>
+        {values.isMember && (
+          <div className="demo-login">
+            <p>Or explore with a read-only demo account</p>
+            <div className="demo-actions">
+              <button
+                type="button"
+                className="btn demo-btn"
+                onClick={() => loginAsDemo("candidate")}
+                disabled={isLoading}
+              >
+                Demo candidate
+              </button>
+              <button
+                type="button"
+                className="btn demo-btn"
+                onClick={() => loginAsDemo("employer")}
+                disabled={isLoading}
+              >
+                Demo employer
+              </button>
+            </div>
+          </div>
+        )}
       </form>
     </Wrapper>
   );
