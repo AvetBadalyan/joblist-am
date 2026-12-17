@@ -34,7 +34,6 @@ const EmployerProfileForm = () => {
     company_logo_url: user?.company_logo_url || "",
   });
 
-
   // Track field-level validation errors
   const [fieldErrors, setFieldErrors] = useState({});
 

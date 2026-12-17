@@ -51,9 +51,7 @@ function ResetPassword() {
         <Logo />
         <h1>Set a new password</h1>
 
-        <p className="auth-hint">
-          Choose a new password for your account.
-        </p>
+        <p className="auth-hint">Choose a new password for your account.</p>
 
         <FormRow
           type="password"

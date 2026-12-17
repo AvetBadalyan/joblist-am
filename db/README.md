@@ -20,14 +20,14 @@ This directory contains SQL migration files for setting up the Supabase database
 
 ## Migration Files
 
-| File                   | Description                              | Requirements |
-| ---------------------- | ---------------------------------------- | ------------ |
-| `001_profiles.sql`     | Creates profiles table with role support | Req 19.1     |
-| `002_jobs.sql`         | Creates jobs table for job listings      | Req 19.2     |
-| `003_applications.sql` | Creates applications table               | Req 19.3     |
-| `004_saved_jobs.sql`   | Creates saved_jobs table                 | Req 19.4     |
-| `005_seed.sql`         | Seed data for testing (see note below)   | Req 20       |
-| `006_security_hardening.sql` | Restricts profile access and write permissions across tables | Security |
+| File                         | Description                                                  | Requirements |
+| ---------------------------- | ------------------------------------------------------------ | ------------ |
+| `001_profiles.sql`           | Creates profiles table with role support                     | Req 19.1     |
+| `002_jobs.sql`               | Creates jobs table for job listings                          | Req 19.2     |
+| `003_applications.sql`       | Creates applications table                                   | Req 19.3     |
+| `004_saved_jobs.sql`         | Creates saved_jobs table                                     | Req 19.4     |
+| `005_seed.sql`               | Seed data for testing (see note below)                       | Req 20       |
+| `006_security_hardening.sql` | Restricts profile access and write permissions across tables | Security     |
 
 ### Seeding (005_seed.sql)
 

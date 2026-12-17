@@ -109,7 +109,7 @@ export const getJobApplicantsThunk = async (jobId, thunkAPI) => {
       // mapApplicationFromDB expects profiles nested under 'profiles' key
     });
 
-      return {
+    return {
       ...mapped,
       candidate_name: app.profiles?.name || "Unknown",
       candidate_email: app.profiles?.email || "Unknown",

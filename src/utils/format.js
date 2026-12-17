@@ -15,7 +15,8 @@ const amd = new Intl.NumberFormat("hy-AM", {
  */
 export const formatSalary = (salaryMin, salaryMax) => {
   if (!salaryMin && !salaryMax) return null;
-  if (salaryMin && salaryMax) return `${amd.format(salaryMin)} - ${amd.format(salaryMax)}`;
+  if (salaryMin && salaryMax)
+    return `${amd.format(salaryMin)} - ${amd.format(salaryMax)}`;
   if (salaryMin) return `From ${amd.format(salaryMin)}`;
   return `Up to ${amd.format(salaryMax)}`;
 };

@@ -26,12 +26,16 @@ html = html.replace(/<link\b[^>]*>/gi, (link) => {
     throw new Error(`CSS asset is outside the build directory: ${href}`);
   }
   if (!fs.existsSync(cssPath)) {
-    throw new Error(`CSS asset referenced by build output is missing: ${cssPath}`);
+    throw new Error(
+      `CSS asset referenced by build output is missing: ${cssPath}`,
+    );
   }
 
   const css = fs.readFileSync(cssPath, "utf8");
   if (/<\/style/i.test(css)) {
-    throw new Error(`Cannot safely inline CSS containing a closing style tag: ${cssPath}`);
+    throw new Error(
+      `Cannot safely inline CSS containing a closing style tag: ${cssPath}`,
+    );
   }
 
   inlinedCount += 1;
@@ -43,4 +47,6 @@ if (inlinedCount === 0) {
 }
 
 fs.writeFileSync(htmlPath, html);
-console.log(`Inlined ${inlinedCount} production stylesheet(s) into build/index.html.`);
+console.log(
+  `Inlined ${inlinedCount} production stylesheet(s) into build/index.html.`,
+);

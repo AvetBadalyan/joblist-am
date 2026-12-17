@@ -12,7 +12,7 @@ const LazyToastContainer = lazy(() =>
     // Import CSS only when ToastContainer is loaded
     import("react-toastify/dist/ReactToastify.css");
     return { default: mod.ToastContainer };
-  })
+  }),
 );
 
 // Routing primitives stay eager — they gate every route and are tiny.
@@ -140,7 +140,10 @@ function App() {
                 <Route index element={<EmployerDashboard />} />
                 <Route path="post-job" element={<PostJob />} />
                 <Route path="edit-job/:id" element={<EditJob />} />
-                <Route path="jobs/:id/applicants" element={<ViewApplicants />} />
+                <Route
+                  path="jobs/:id/applicants"
+                  element={<ViewApplicants />}
+                />
                 <Route path="profile" element={<EmployerProfile />} />
               </Route>
 

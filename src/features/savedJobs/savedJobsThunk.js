@@ -124,7 +124,7 @@ export const saveJobThunk = async (jobId, thunkAPI) => {
       .single();
 
     if (error) {
-        if (error.code === "23505") {
+      if (error.code === "23505") {
         return thunkAPI.rejectWithValue("You have already saved this job");
       }
       console.error("Error saving job:", error);

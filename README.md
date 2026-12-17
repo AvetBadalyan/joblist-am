@@ -12,18 +12,18 @@ A full-stack two-sided job marketplace connecting talented professionals with to
 
 ### Desktop
 
-| Homepage                                     | Browse Jobs                                        |
-| -------------------------------------------- | -------------------------------------------------- |
+| Homepage                                      | Browse Jobs                                         |
+| --------------------------------------------- | --------------------------------------------------- |
 | ![Homepage](public/screenshots/homepage.webp) | ![Browse Jobs](public/screenshots/jobs-browse.webp) |
 
-| Register                                     | Login                                  |
-| -------------------------------------------- | -------------------------------------- |
+| Register                                      | Login                                   |
+| --------------------------------------------- | --------------------------------------- |
 | ![Register](public/screenshots/register.webp) | ![Login](public/screenshots/login.webp) |
 
 ### Mobile
 
-| Mobile Home                                            | Mobile Jobs                                        |
-| ------------------------------------------------------ | -------------------------------------------------- |
+| Mobile Home                                             | Mobile Jobs                                         |
+| ------------------------------------------------------- | --------------------------------------------------- |
 | ![Mobile Homepage](public/screenshots/mobile-home.webp) | ![Mobile Jobs](public/screenshots/mobile-jobs.webp) |
 
 > See the full app at [joblist-am.vercel.app](https://joblist-am.vercel.app)
@@ -59,14 +59,14 @@ A full-stack two-sided job marketplace connecting talented professionals with to
 
 ## Tech Stack
 
-| Technology        | Purpose                    |
-| ----------------- | -------------------------- |
-| React 18          | UI framework               |
-| Redux Toolkit     | Global state management    |
-| Supabase          | Auth + PostgreSQL database |
-| styled-components | Component-scoped CSS-in-JS |
-| React Router v6   | Client-side routing        |
-| React Toastify    | Toast notifications        |
+| Technology        | Purpose                           |
+| ----------------- | --------------------------------- |
+| React 18          | UI framework                      |
+| Redux Toolkit     | Global state management           |
+| Supabase          | Auth + PostgreSQL database        |
+| styled-components | Component-scoped CSS-in-JS        |
+| React Router v6   | Client-side routing               |
+| React Toastify    | Toast notifications               |
 | Vite              | Development server and build tool |
 
 ---

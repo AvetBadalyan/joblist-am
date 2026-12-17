@@ -8,7 +8,9 @@ function Headline({ words }) {
     <h1 className="hero-headline" aria-label={words.join(" ")}>
       {words.map((word, i) => (
         <span key={word + i} className="word-wrapper">
-          <span className="word" aria-hidden="true">{word}</span>
+          <span className="word" aria-hidden="true">
+            {word}
+          </span>
         </span>
       ))}
     </h1>

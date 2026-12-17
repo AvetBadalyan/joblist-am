@@ -18,7 +18,8 @@ function useReducedMotion() {
     return window.matchMedia(query).matches;
   };
 
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(getInitialValue);
+  const [prefersReducedMotion, setPrefersReducedMotion] =
+    useState(getInitialValue);
 
   useEffect(() => {
     if (typeof window === "undefined" || !window.matchMedia) {

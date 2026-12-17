@@ -10,16 +10,16 @@
  * @param {boolean} [props.flip=false]      - Horizontally mirror the wave path
  *   for visual variety between sections.
  */
-function WaveDivider({ position = 'bottom', color = '#ffffff', flip = false }) {
+function WaveDivider({ position = "bottom", color = "#ffffff", flip = false }) {
   const style = {
-    position: 'absolute',
+    position: "absolute",
     left: 0,
-    width: '100%',
-    height: 'auto',
+    width: "100%",
+    height: "auto",
     lineHeight: 0, // remove inline-block gap
-    ...(position === 'top' ? { top: 0 } : { bottom: 0 }),
+    ...(position === "top" ? { top: 0 } : { bottom: 0 }),
     // Flip the SVG horizontally when requested
-    ...(flip ? { transform: 'scaleX(-1)' } : {}),
+    ...(flip ? { transform: "scaleX(-1)" } : {}),
   };
 
   return (
@@ -31,10 +31,7 @@ function WaveDivider({ position = 'bottom', color = '#ffffff', flip = false }) {
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"
-        fill={color}
-      />
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill={color} />
     </svg>
   );
 }

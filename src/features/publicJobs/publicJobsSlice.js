@@ -102,9 +102,7 @@ const publicJobsSlice = createSlice({
         state.currentRequestId = undefined;
         if (action.meta.aborted) return;
         state.isError = true;
-        toast.error(
-          action.payload || "Failed to load jobs. Please try again.",
-        );
+        toast.error(action.payload || "Failed to load jobs. Please try again.");
       })
       // getJobById cases
       .addCase(getJobById.pending, (state) => {

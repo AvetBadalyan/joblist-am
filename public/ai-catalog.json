@@ -7,7 +7,11 @@
       "displayName": "Browse Jobs",
       "description": "Browse all available job listings in Armenia",
       "url": "https://joblist-am.vercel.app/jobs",
-      "representativeQueries": ["find jobs in Armenia", "browse job listings", "search open positions"]
+      "representativeQueries": [
+        "find jobs in Armenia",
+        "browse job listings",
+        "search open positions"
+      ]
     },
     {
       "identifier": "urn:air:joblist-am:site:register",
@@ -15,7 +19,10 @@
       "displayName": "Register",
       "description": "Register as a job seeker or employer",
       "url": "https://joblist-am.vercel.app/register",
-      "representativeQueries": ["create a job seeker account", "register as an employer"]
+      "representativeQueries": [
+        "create a job seeker account",
+        "register as an employer"
+      ]
     },
     {
       "identifier": "urn:air:joblist-am:site:homepage",
@@ -23,7 +30,10 @@
       "displayName": "Homepage",
       "description": "JobList.am homepage with features and information",
       "url": "https://joblist-am.vercel.app",
-      "representativeQueries": ["Armenia job marketplace", "hire talent in Armenia"]
+      "representativeQueries": [
+        "Armenia job marketplace",
+        "hire talent in Armenia"
+      ]
     }
   ]
 }

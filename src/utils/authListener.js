@@ -54,7 +54,7 @@ const initializeCandidateState = (profile) => {
  */
 export const setupAuthListener = async () => {
   const supabase = await loadSupabase();
-  
+
   const {
     data: { subscription },
   } = supabase.auth.onAuthStateChange(async (event, session) => {

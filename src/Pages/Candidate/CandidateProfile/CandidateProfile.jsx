@@ -33,7 +33,6 @@ const CandidateProfileForm = () => {
     resume_url: user?.resume_url || "",
   });
 
-
   // Track field-level validation errors
   const [fieldErrors, setFieldErrors] = useState({});
 

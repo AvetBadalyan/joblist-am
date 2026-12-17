@@ -19,7 +19,7 @@ import { mapApplicationFromDB } from "../../utils/mappers";
  */
 export const submitApplicationThunk = async (
   { jobId, cover_letter, resume_url },
-  thunkAPI
+  thunkAPI,
 ) => {
   try {
     const supabase = await loadSupabase();
@@ -48,7 +48,7 @@ export const submitApplicationThunk = async (
           title,
           company_name
         )
-      `
+      `,
       )
       .single();
 
@@ -88,7 +88,9 @@ export const getMyApplicationsThunk = async (_, thunkAPI) => {
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-      return thunkAPI.rejectWithValue("Please log in to view your applications");
+      return thunkAPI.rejectWithValue(
+        "Please log in to view your applications",
+      );
     }
 
     const { data, error, count } = await supabase
@@ -101,7 +103,7 @@ export const getMyApplicationsThunk = async (_, thunkAPI) => {
           company_name
         )
       `,
-        { count: "exact" }
+        { count: "exact" },
       )
       .eq("candidate_id", user.id)
       .order("applied_at", { ascending: false });
@@ -138,7 +140,7 @@ export const checkAppliedJobsThunk = async (_, thunkAPI) => {
     } = await supabase.auth.getUser();
 
     if (authError || !user) {
-        return { appliedJobIds: [] };
+      return { appliedJobIds: [] };
     }
 
     const { data, error } = await supabase
